@@ -50,6 +50,19 @@ Design notes:
   It is intentionally deterministic and dependency-free.
   If you need exact apk-tools version ordering parity for all exotic cases,
   replace compare_versions() with an apk-native comparator.
+- Supersession of stacked apk-upgrade-* hotfixes:
+  When several "apk-upgrade-*" hotfixes target the exact same set of packages
+  with a single "<" version-floor constraint each (e.g. libxml2<2.13.9-r3,
+  libxml2<2.13.9-r4, libxml2<2.13.9-r5), only the one with the highest floor
+  is kept selected. Upgrading to the highest floor already satisfies every
+  lower one for the same package set, so running the older scripts too would
+  be redundant. The dropped ids are still reported under
+  "superseded_hotfixes" for auditability, and their CVEs/packages still count
+  as matched in the report (they are covered transitively by the winner).
+  This only applies to the exact "single-package, single <-constraint" shape
+  produced by create-hotfix-pr-from-issue.py; CVE-only or unversioned
+  package-presence matches are never considered for supersession, since
+  coverage cannot be inferred safely for them.
 """
 
 from __future__ import annotations
@@ -61,8 +74,9 @@ import re
 import shutil
 import sys
 from dataclasses import dataclass, field
+from functools import cmp_to_key
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
+from typing import Any, Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
 
 
 # PyYAML is not part of the Python standard library.
@@ -828,14 +842,96 @@ def resolve_selected_hotfixes(
     return selected
 
 
+def hotfix_simple_package_floor(entry: HotfixEntry) -> Optional[Dict[str, str]]:
+    """
+    Return {package_name: floor_version} if this hotfix has the shape
+    produced by create-hotfix-pr-from-issue.py: an "apk-upgrade-*" id with
+    exactly one "<" version constraint per declared package and nothing
+    else. Any other shape (bare package presence, multiple comparators, a
+    non-"<" comparator, or a non "apk-upgrade-*" id) returns None, since
+    supersession cannot be inferred safely for it.
+    """
+    if not entry.hotfix_id.startswith("apk-upgrade-"):
+        return None
+    if not entry.match_packages:
+        return None
+
+    floors: Dict[str, str] = {}
+    for package_constraint in entry.match_packages:
+        if len(package_constraint.constraints) != 1:
+            return None
+        op, version = package_constraint.constraints[0]
+        if op != "<":
+            return None
+        floors[package_constraint.name] = version
+
+    return floors
+
+
+def apply_latest_only_supersession(
+    selected: Dict[str, SelectedHotfix],
+) -> Tuple[Dict[str, SelectedHotfix], List[Dict[str, Any]]]:
+    """
+    Drop stacked apk-upgrade-* hotfixes that target the exact same package
+    set, keeping only the one with the highest version floor.
+
+    See the "Supersession" design note in the module docstring.
+    """
+    version_key = cmp_to_key(compare_versions)
+
+    groups: Dict[FrozenSet[str], List[Tuple[SelectedHotfix, Dict[str, str]]]] = {}
+    for item in selected.values():
+        floors = hotfix_simple_package_floor(item.entry)
+        if floors is None:
+            continue
+        groups.setdefault(frozenset(floors.keys()), []).append((item, floors))
+
+    superseded: List[Dict[str, Any]] = []
+
+    for package_set, members in groups.items():
+        if len(members) < 2:
+            continue
+
+        anchor_package = sorted(package_set)[0]
+        winner_item, _winner_floors = max(
+            members,
+            key=lambda pair: version_key(pair[1][anchor_package]),
+        )
+
+        for item, _floors in members:
+            if item.entry.hotfix_id == winner_item.entry.hotfix_id:
+                continue
+            superseded.append(
+                {
+                    "hotfix_id": item.entry.hotfix_id,
+                    "superseded_by": winner_item.entry.hotfix_id,
+                    "packages": sorted(package_set),
+                    "reasons": sorted(item.reasons),
+                }
+            )
+            del selected[item.entry.hotfix_id]
+
+    superseded.sort(key=lambda rec: rec["hotfix_id"])
+    return selected, superseded
+
+
 def compute_unmatched_cves(
     trivy: TrivyData,
     selected: Dict[str, SelectedHotfix],
+    superseded: Optional[List[Dict[str, Any]]] = None,
 ) -> List[str]:
     matched_cves: Set[str] = set()
 
     for selected_item in selected.values():
         for reason in selected_item.reasons:
+            if reason.startswith("cve:"):
+                matched_cves.add(reason.split(":", 1)[1])
+
+    # Superseded hotfixes are dropped from `selected`, but their CVEs are
+    # still remediated transitively by the winning hotfix's apk upgrade
+    # (see apply_latest_only_supersession), so they still count as matched.
+    for record in superseded or []:
+        for reason in record["reasons"]:
             if reason.startswith("cve:"):
                 matched_cves.add(reason.split(":", 1)[1])
 
@@ -853,12 +949,22 @@ def compute_unmatched_cves(
 def compute_unmatched_packages(
     trivy: TrivyData,
     selected: Dict[str, SelectedHotfix],
+    superseded: Optional[List[Dict[str, Any]]] = None,
 ) -> List[str]:
     matched_packages: Set[str] = set()
     all_packages: Set[str] = set(trivy.packages_by_name.keys())
 
     for selected_item in selected.values():
         for reason in selected_item.reasons:
+            if reason.startswith("package:"):
+                payload = reason.split(":", 1)[1]
+                pkg_name = payload.split("@", 1)[0]
+                matched_packages.add(pkg_name)
+
+    # Same rationale as compute_unmatched_cves: a superseded hotfix's package
+    # is still remediated by the winning hotfix's apk upgrade.
+    for record in superseded or []:
+        for reason in record["reasons"]:
             if reason.startswith("package:"):
                 payload = reason.split(":", 1)[1]
                 pkg_name = payload.split("@", 1)[0]
@@ -925,7 +1031,10 @@ def build_report(
     overrides: List[OverrideRecord],
     selected: Dict[str, SelectedHotfix],
     requested_extra_hotfixes: List[str],
+    superseded_hotfixes: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
+    superseded_hotfixes = superseded_hotfixes or []
+
     ordered_selected = sorted(
         selected.values(),
         key=lambda item: (
@@ -942,8 +1051,8 @@ def build_report(
         for item in ordered_selected
     }
 
-    unmatched_cves = compute_unmatched_cves(trivy, selected)
-    unmatched_packages = compute_unmatched_packages(trivy, selected)
+    unmatched_cves = compute_unmatched_cves(trivy, selected, superseded_hotfixes)
+    unmatched_packages = compute_unmatched_packages(trivy, selected, superseded_hotfixes)
 
     return {
         "trivy_report": str(trivy_path),
@@ -954,6 +1063,7 @@ def build_report(
         "selected_hotfix_ids": selected_hotfix_ids,
         "selected_files": selected_files,
         "matched_by": matched_by,
+        "superseded_hotfixes": superseded_hotfixes,
         "unmatched_cves": unmatched_cves,
         "unmatched_packages": unmatched_packages,
         "overrides": [
@@ -973,6 +1083,7 @@ def build_report(
             "trivy_unique_packages": len(trivy.packages_by_name),
             "resolved_hotfix_definitions": len(hotfixes_by_id),
             "selected_hotfixes": len(selected_hotfix_ids),
+            "superseded_hotfixes": len(superseded_hotfixes),
             "overridden_hotfix_definitions": len(overrides),
         },
         "resolved_hotfixes": {
@@ -1016,6 +1127,13 @@ def print_summary(report: Dict[str, Any], *, quiet: bool) -> None:
         )
     else:
         log("[resolver] selected hotfix ids: none", quiet=quiet)
+
+    if report.get("superseded_hotfixes"):
+        superseded_summary = ", ".join(
+            f"{rec['hotfix_id']} (by {rec['superseded_by']})"
+            for rec in report["superseded_hotfixes"]
+        )
+        log(f"[resolver] superseded hotfixes: {superseded_summary}", quiet=quiet)
 
     if report["unmatched_cves"]:
         log(
@@ -1079,6 +1197,8 @@ def main() -> int:
             fail_on_unknown_extra_hotfix=bool(args.fail_on_unknown_extra_hotfix),
         )
 
+        selected, superseded_hotfixes = apply_latest_only_supersession(selected)
+
         report = build_report(
             trivy_path=trivy_path,
             search_dirs=search_dirs,
@@ -1089,6 +1209,7 @@ def main() -> int:
             overrides=overrides,
             selected=selected,
             requested_extra_hotfixes=requested_extra_hotfixes,
+            superseded_hotfixes=superseded_hotfixes,
         )
 
         copied_files: List[str] = []
