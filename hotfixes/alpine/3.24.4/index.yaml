@@ -76,3 +76,10 @@ hotfixes:
     - libcrypto3<3.5.9-r1
     - libssl3<3.5.9-r1
     - openssl<3.5.9-r1
+- id: apk-upgrade-libxml2-2.13.9-r3
+  file: apk-upgrade-libxml2-2.13.9-r3.sh
+  match:
+    cves:
+    - CVE-2026-86144
+    packages:
+    - libxml2<2.13.9-r3
