@@ -2,7 +2,7 @@
 FROM php:8.6.0-cli-alpine3.24 AS builder
 
 ARG PECL_FILE=pecl.txt
-ARG PHPCTL_VERSION=0.3.6
+ARG PHPCTL_VERSION=0.3.7
 
 COPY ${PECL_FILE} /tmp/pecl.txt
 
