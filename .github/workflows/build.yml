@@ -1914,21 +1914,6 @@ jobs:
           set -euo pipefail
           python3 scripts/fetch-php-eol.py
 
-      - name: Merge current build state into repository state
-        if: needs.discover.outputs.count != '0'
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          mkdir -p web/_data/state/images
-
-          for f in artifacts/state/*.json; do
-            [ -e "$f" ] || continue
-            php="$(jq -r '.php' "$f")"
-            variant="$(jq -r '.variant' "$f")"
-            cp "$f" "web/_data/state/images/${php}-${variant}.json"
-          done
-
       - name: Create or update releases
         if: needs.discover.outputs.count != '0' && (github.event_name !=
           'workflow_dispatch' || github.event.inputs.publish_target == 'ghcr')
@@ -2124,139 +2109,140 @@ jobs:
             fi
           done
 
-      - name: Update generated badge and report files
-        if: needs.discover.outputs.count != '0'
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          mkdir -p web/badges web/reports web/_data/state/images
-
-          for report in artifacts/trivy-html/*.html; do
-            [ -e "$report" ] || continue
-            cp "$report" "web/reports/$(basename "$report")"
-          done
-
-          for PHP_DIR in versions/*; do
-            [ -d "$PHP_DIR" ] || continue
-            PHP="$(basename "$PHP_DIR")"
-
-            META_FILE=""
-            if [ -f "web/_data/state/images/${PHP}-cli.json" ]; then
-              META_FILE="web/_data/state/images/${PHP}-cli.json"
-            else
-              for file in web/_data/state/images/${PHP}-*.json; do
-                [ -e "$file" ] || continue
-                META_FILE="$file"
-                break
-              done
-            fi
-
-            if [ -z "$META_FILE" ]; then
-              continue
-            fi
-
-            DATE="$(jq -r '.image_date // "unknown"' "$META_FILE")"
-            SHA_TAG="$(jq -r '.image_sha // ""' "$META_FILE")"
-            SHA7="$(printf '%s' "$SHA_TAG" | sed -n 's/.*-sha-\([0-9a-f]\{7\}\).*/\1/p')"
-
-            [ -z "$DATE" ] && DATE="unknown"
-            [ -z "$SHA7" ] && SHA7="unknown"
-
-            printf '%s\n' "{\"php\":\"${PHP}\",\"date\":\"${DATE}\",\"sha\":\"${SHA7}\"}" > "web/badges/last-${PHP}.json"
-          done
-
-          TOTAL_C=0
-          TOTAL_H=0
-          TOTAL_M=0
-
-          for file in web/_data/state/images/*.json; do
-            [ -e "$file" ] || continue
-
-            PHP="$(jq -r '.php' "$file")"
-            VAR="$(jq -r '.variant' "$file")"
-            C="$(jq -r '.critical // 0' "$file")"
-            H="$(jq -r '.high // 0' "$file")"
-            M="$(jq -r '.medium // 0' "$file")"
-
-            TOTAL_C=$((TOTAL_C + C))
-            TOTAL_H=$((TOTAL_H + H))
-            TOTAL_M=$((TOTAL_M + M))
-
-            COLOR="brightgreen"
-            if [ "$C" -gt 0 ]; then
-              COLOR="red"
-            elif [ "$H" -gt 0 ]; then
-              COLOR="orange"
-            elif [ "$M" -gt 0 ]; then
-              COLOR="yellow"
-            fi
-
-            printf '%s\n' "{\"schemaVersion\":1,\"label\":\"trivy\",\"message\":\"C:${C} H:${H} M:${M}\",\"color\":\"${COLOR}\"}" > "web/badges/trivy-${PHP}-${VAR}.json"
-            printf '%s\n' "{\"php\":\"${PHP}\",\"variant\":\"${VAR}\",\"critical\":${C},\"high\":${H},\"medium\":${M}}" > "web/badges/trivy-${PHP}-${VAR}.data.json"
-          done
-
-          TOTAL_COLOR="brightgreen"
-          if [ "$TOTAL_C" -gt 0 ]; then
-            TOTAL_COLOR="red"
-          elif [ "$TOTAL_H" -gt 0 ]; then
-            TOTAL_COLOR="orange"
-          elif [ "$TOTAL_M" -gt 0 ]; then
-            TOTAL_COLOR="yellow"
-          fi
-
-          printf '%s\n' "{\"schemaVersion\":1,\"label\":\"trivy\",\"message\":\"C:${TOTAL_C} H:${TOTAL_H} M:${TOTAL_M}\",\"color\":\"${TOTAL_COLOR}\"}" > web/badges/trivy-total.json
-          printf '%s\n' "{\"critical\":${TOTAL_C},\"high\":${TOTAL_H},\"medium\":${TOTAL_M}}" > web/badges/trivy-total.data.json
-
-          PHP_VERSIONS=$(ls -1 versions 2>/dev/null | sort -V | paste -sd '|' -)
-          [ -z "$PHP_VERSIONS" ] && PHP_VERSIONS="unknown"
-          printf '%s\n' "{\"schemaVersion\":1,\"label\":\"php\",\"message\":\"${PHP_VERSIONS}\",\"color\":\"blue\"}" > web/badges/php.json
-
-          BUILT="$(date -u +%Y-%m-%d_%H:%M_UTC)"
-          printf '%s\n' "{\"schemaVersion\":1,\"label\":\"built\",\"message\":\"${BUILT}\",\"color\":\"blue\"}" > web/badges/built.json
-
-          IMAGES_COUNT=$(find web/_data/state/images -maxdepth 1 -type f -name '*.json' | wc -l | tr -d ' ')
-          printf '%s\n' "{\"schemaVersion\":1,\"label\":\"images\",\"message\":\"${IMAGES_COUNT}\",\"color\":\"blue\"}" > web/badges/images.json
-
-      - name: Generate README
+      - name: Regenerate and publish repository content
         shell: bash
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
+          BUILD_COUNT: ${{ needs.discover.outputs.count }}
         run: |
           set -euo pipefail
-          python3 scripts/gen-readme.py
-
-      - name: Generate web catalog data
-        shell: bash
-        env:
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          python3 scripts/gen-web-catalog.py
-
-      - name: Commit generated content if changed
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          git add README.md web/badges web/reports web/_data
-
-          if git diff --cached --quiet; then
-            echo "No generated file changes."
-            exit 0
-          fi
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(repo): refresh generated assets"
+
+          regenerate() {
+            mkdir -p web/badges web/reports web/_data/state/images
+
+            if [ "${BUILD_COUNT}" != "0" ]; then
+              for f in artifacts/state/*.json; do
+                [ -e "$f" ] || continue
+                php="$(jq -r '.php' "$f")"
+                variant="$(jq -r '.variant' "$f")"
+                cp "$f" "web/_data/state/images/${php}-${variant}.json"
+              done
+
+              for report in artifacts/trivy-html/*.html; do
+                [ -e "$report" ] || continue
+                cp "$report" "web/reports/$(basename "$report")"
+              done
+            fi
+
+            for PHP_DIR in versions/*; do
+              [ -d "$PHP_DIR" ] || continue
+              PHP="$(basename "$PHP_DIR")"
+
+              META_FILE=""
+              if [ -f "web/_data/state/images/${PHP}-cli.json" ]; then
+                META_FILE="web/_data/state/images/${PHP}-cli.json"
+              else
+                for file in web/_data/state/images/${PHP}-*.json; do
+                  [ -e "$file" ] || continue
+                  META_FILE="$file"
+                  break
+                done
+              fi
+
+              if [ -z "$META_FILE" ]; then
+                continue
+              fi
+
+              DATE="$(jq -r '.image_date // "unknown"' "$META_FILE")"
+              SHA_TAG="$(jq -r '.image_sha // ""' "$META_FILE")"
+              SHA7="$(printf '%s' "$SHA_TAG" | sed -n 's/.*-sha-\([0-9a-f]\{7\}\).*/\1/p')"
+
+              [ -z "$DATE" ] && DATE="unknown"
+              [ -z "$SHA7" ] && SHA7="unknown"
+
+              printf '%s\n' "{\"php\":\"${PHP}\",\"date\":\"${DATE}\",\"sha\":\"${SHA7}\"}" > "web/badges/last-${PHP}.json"
+            done
+
+            TOTAL_C=0
+            TOTAL_H=0
+            TOTAL_M=0
+
+            for file in web/_data/state/images/*.json; do
+              [ -e "$file" ] || continue
+
+              PHP="$(jq -r '.php' "$file")"
+              VAR="$(jq -r '.variant' "$file")"
+              C="$(jq -r '.critical // 0' "$file")"
+              H="$(jq -r '.high // 0' "$file")"
+              M="$(jq -r '.medium // 0' "$file")"
+
+              TOTAL_C=$((TOTAL_C + C))
+              TOTAL_H=$((TOTAL_H + H))
+              TOTAL_M=$((TOTAL_M + M))
+
+              COLOR="brightgreen"
+              if [ "$C" -gt 0 ]; then
+                COLOR="red"
+              elif [ "$H" -gt 0 ]; then
+                COLOR="orange"
+              elif [ "$M" -gt 0 ]; then
+                COLOR="yellow"
+              fi
+
+              printf '%s\n' "{\"schemaVersion\":1,\"label\":\"trivy\",\"message\":\"C:${C} H:${H} M:${M}\",\"color\":\"${COLOR}\"}" > "web/badges/trivy-${PHP}-${VAR}.json"
+              printf '%s\n' "{\"php\":\"${PHP}\",\"variant\":\"${VAR}\",\"critical\":${C},\"high\":${H},\"medium\":${M}}" > "web/badges/trivy-${PHP}-${VAR}.data.json"
+            done
+
+            TOTAL_COLOR="brightgreen"
+            if [ "$TOTAL_C" -gt 0 ]; then
+              TOTAL_COLOR="red"
+            elif [ "$TOTAL_H" -gt 0 ]; then
+              TOTAL_COLOR="orange"
+            elif [ "$TOTAL_M" -gt 0 ]; then
+              TOTAL_COLOR="yellow"
+            fi
+
+            printf '%s\n' "{\"schemaVersion\":1,\"label\":\"trivy\",\"message\":\"C:${TOTAL_C} H:${TOTAL_H} M:${TOTAL_M}\",\"color\":\"${TOTAL_COLOR}\"}" > web/badges/trivy-total.json
+            printf '%s\n' "{\"critical\":${TOTAL_C},\"high\":${TOTAL_H},\"medium\":${TOTAL_M}}" > web/badges/trivy-total.data.json
+
+            PHP_VERSIONS=$(ls -1 versions 2>/dev/null | sort -V | paste -sd '|' -)
+            [ -z "$PHP_VERSIONS" ] && PHP_VERSIONS="unknown"
+            printf '%s\n' "{\"schemaVersion\":1,\"label\":\"php\",\"message\":\"${PHP_VERSIONS}\",\"color\":\"blue\"}" > web/badges/php.json
+
+            BUILT="$(date -u +%Y-%m-%d_%H:%M_UTC)"
+            printf '%s\n' "{\"schemaVersion\":1,\"label\":\"built\",\"message\":\"${BUILT}\",\"color\":\"blue\"}" > web/badges/built.json
+
+            IMAGES_COUNT=$(find web/_data/state/images -maxdepth 1 -type f -name '*.json' | wc -l | tr -d ' ')
+            printf '%s\n' "{\"schemaVersion\":1,\"label\":\"images\",\"message\":\"${IMAGES_COUNT}\",\"color\":\"blue\"}" > web/badges/images.json
+
+            python3 scripts/gen-readme.py
+            python3 scripts/gen-web-catalog.py
+          }
+
+          regenerate
 
           for attempt in 1 2 3; do
-            git pull --rebase origin main || true
+            git add README.md web/badges web/reports web/_data
+
+            if git diff --cached --quiet; then
+              echo "No generated file changes."
+              exit 0
+            fi
+
+            git commit -m "chore(repo): refresh generated assets"
+
             if git push origin HEAD:main; then
               exit 0
             fi
-            echo "Push failed (attempt ${attempt}), retrying..."
+
+            echo "Push failed (attempt ${attempt}), resetting to latest main and regenerating..."
+            git fetch origin main
+            git reset --hard origin/main
             sleep 2
+            regenerate
           done
 
           echo "Failed to push generated changes after retries." >&2
