@@ -105,3 +105,11 @@ hotfixes:
     - CVE-2026-86143
     packages:
     - libxml2<2.13.9-r4
+- id: apk-upgrade-libxml2-2.13.9-r5
+  file: apk-upgrade-libxml2-2.13.9-r5.sh
+  match:
+    cves:
+    - CVE-2026-11979
+    - CVE-2026-1757
+    packages:
+    - libxml2<2.13.9-r5
