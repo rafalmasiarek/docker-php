@@ -139,6 +139,26 @@ pecl_channel_update_once_per_ttl() {
     fi
 }
 
+# Resolve a PECL package's install version via the public REST API.
+#
+# Fallback used only when the `pecl` CLI is unavailable (e.g. PHP 8.6+ base
+# images that no longer bundle PEAR), for both type detection and install.
+pecl_rest_resolve_version() {
+    ext="$1"
+
+    cmd_exists curl || return 1
+
+    for resource in stable.txt latest.txt; do
+        version="$(curl -fsSL "https://pecl.php.net/rest/r/${ext}/${resource}" 2>/dev/null || true)"
+        if [ -n "${version}" ]; then
+            printf '%s\n' "${version}"
+            return 0
+        fi
+    done
+
+    return 1
+}
+
 json_quote() {
     "${PHP_BIN}" -r 'echo json_encode($argv[1], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);' "$1"
 }
@@ -544,6 +564,11 @@ ext_detect_type_value() {
         return 0
     fi
 
+    if ! cmd_exists "${PECL_BIN}" && pecl_rest_resolve_version "${ext}" >/dev/null 2>&1; then
+        printf '%s\n' "pecl"
+        return 0
+    fi
+
     printf '%s\n' "unknown"
     return 1
 }
@@ -786,12 +811,16 @@ ext_install_pecl() {
     ini_name="$5"
     apk_deps="$6"
     runtime_pkgs="$7"
+    jobs="${8:-1}"
+
+    if ! cmd_exists "${PECL_BIN}"; then
+        ext_install_pecl_native "${ext}" "${version}" "${enable_after}" "${ini_name}" "${jobs}"
+        return 0
+    fi
 
     cleanup_pecl_install() {
         :
     }
-
-    cmd_exists "${PECL_BIN}" || die "pecl binary not found"
 
     trap cleanup_pecl_install EXIT INT TERM
 
@@ -814,6 +843,88 @@ ext_install_pecl() {
 
     trap - EXIT INT TERM
     cleanup_pecl_install
+}
+
+# Install one extension from PECL without the `pecl` CLI, by downloading the
+# release tarball via the PECL REST API and building it the same way core
+# extensions are built (phpize, configure, make, make install).
+#
+# Fallback used only when the `pecl` CLI is unavailable (e.g. PHP 8.6+ base
+# images that no longer bundle PEAR).
+ext_install_pecl_native() {
+    ext="$1"
+    version="$2"
+    enable_after="$3"
+    ini_name="$4"
+    jobs="${5:-1}"
+
+    cmd_exists curl || die "curl not found (required to install PECL extensions without the pecl binary): ${ext}"
+    cmd_exists tar || die "tar not found (required to install PECL extensions without the pecl binary): ${ext}"
+
+    resolved_version="${version}"
+    if [ -z "${resolved_version}" ]; then
+        resolved_version="$(pecl_rest_resolve_version "${ext}")" || die "Unable to resolve PECL release version for: ${ext}"
+    fi
+
+    native_cleanup_done="no"
+    work_dir="$(mktemp -d "${TMPDIR:-/tmp}/phpctl-pecl.XXXXXX")"
+
+    cleanup_pecl_native_install() {
+        [ "${native_cleanup_done}" = "yes" ] && return 0
+        native_cleanup_done="yes"
+        rm -rf "${work_dir}"
+    }
+
+    trap cleanup_pecl_native_install EXIT INT TERM
+
+    tarball="${work_dir}/${ext}-${resolved_version}.tgz"
+    curl -fsSL -o "${tarball}" "https://pecl.php.net/get/${ext}-${resolved_version}.tgz" \
+        || die "Failed to download PECL release: ${ext}-${resolved_version}"
+
+    tar -xzf "${tarball}" -C "${work_dir}"
+
+    src_dir="$(find "${work_dir}" -mindepth 1 -maxdepth 1 -type d -name "${ext}-*" | head -n1)"
+    [ -n "${src_dir}" ] && [ -d "${src_dir}" ] || die "Unable to locate extracted PECL source for: ${ext}"
+
+    oldpwd="$(pwd)"
+    cd "${src_dir}"
+
+    : "${CFLAGS:=${PHP_CFLAGS:-}}"
+    : "${CPPFLAGS:=${PHP_CPPFLAGS:-}}"
+    : "${LDFLAGS:=${PHP_LDFLAGS:-}}"
+    export CFLAGS CPPFLAGS LDFLAGS
+
+    "${PHPIZE_BIN}"
+    ./configure --enable-option-checking=fatal
+    "${MAKE_BIN}" -j"${jobs}"
+
+    if ! "${PHP_BIN}" -n -d 'display_errors=stderr' -r 'exit(ZEND_DEBUG_BUILD ? 0 : 1);' >/dev/null 2>&1; then
+        find modules \
+            -maxdepth 1 \
+            -name '*.so' \
+            -exec sh -eu -c '
+                if command -v "'"${STRIP_BIN}"'" >/dev/null 2>&1; then
+                    "'"${STRIP_BIN}"'" --strip-all "$@" || :
+                fi
+            ' sh '{}' +
+    fi
+
+    "${MAKE_BIN}" install
+    "${MAKE_BIN}" clean >/dev/null 2>&1 || true
+
+    cd "${oldpwd}"
+
+    [ -f "$(php_extension_dir)/${ext}.so" ] || die "Installed module file not found for: ${ext}"
+
+    available_ini="$(ext_write_ini "${ext}" "${ext}" "${ini_name}")"
+
+    if [ "${enable_after}" = "yes" ]; then
+        mkdir -p "${PHP_EXT_ACTIVE_DIR}"
+        ln -sf "${available_ini}" "${PHP_EXT_ACTIVE_DIR}/$(basename "${available_ini}")"
+    fi
+
+    trap - EXIT INT TERM
+    cleanup_pecl_native_install
 }
 
 usage() {
@@ -1746,7 +1857,7 @@ Usage:
 Options:
   --type <auto|core|pecl> Detect or force extension source type
   --enable                 Enable extension after successful install
-  --version <ver>          Install a specific PECL version
+  --version <ver>          Install a specific PECL version for every <ext>
   --apk <pkgs...>          Additional build dependencies installed via apk
   --runtime <pkgs...>      Additional runtime packages installed via apk
   --jobs <n>               Build jobs for core extensions
@@ -1755,6 +1866,10 @@ Options:
   --force                  Reinstall even if extension appears installed
   --no-cleanup             Do not remove temporary build dependencies
   --verbose                Show full PECL/build output
+
+An <ext> may also be written as <ext>==<version> to pin that one PECL
+extension's version inline, overriding --version for that extension only.
+This is what lets a pecl.txt list pin one entry without affecting the rest.
 EOF
             ;;
         json|tsv)
@@ -1980,9 +2095,21 @@ ext_install() {
     while IFS= read -r ext; do
         [ -n "${ext}" ] || continue
 
+        case "${ext}" in
+            *==*)
+                raw_ext_token="${ext}"
+                ext_version="${ext#*==}"
+                ext="${ext%%==*}"
+                [ -n "${ext}" ] && [ -n "${ext_version}" ] || die "Invalid ext==version syntax: ${raw_ext_token}"
+                ;;
+            *)
+                ext_version="${pecl_version}"
+                ;;
+        esac
+
         requested_package="${ext}"
-        if [ -n "${pecl_version}" ]; then
-            requested_package="${ext}-${pecl_version}"
+        if [ -n "${ext_version}" ]; then
+            requested_package="${ext}-${ext_version}"
         fi
 
         if [ "${type}" = "auto" ]; then
@@ -2005,7 +2132,7 @@ ext_install() {
             install_type="${type}"
         fi
 
-        if [ "${install_type}" = "core" ] && [ -n "${pecl_version}" ]; then
+        if [ "${install_type}" = "core" ] && [ -n "${ext_version}" ]; then
             die "--version is only supported for PECL extensions"
         fi
 
@@ -2070,9 +2197,9 @@ ext_install() {
             fi
         else
             if [ "${verbose}" = "yes" ]; then
-                ext_install_pecl "${ext}" "${pecl_version}" "${enable_after}" "yes" "${ini_name}" "" ""
+                ext_install_pecl "${ext}" "${ext_version}" "${enable_after}" "yes" "${ini_name}" "" "" "${jobs}"
             else
-                ext_install_pecl "${ext}" "${pecl_version}" "${enable_after}" "yes" "${ini_name}" "" "" >/dev/null 2>&1
+                ext_install_pecl "${ext}" "${ext_version}" "${enable_after}" "yes" "${ini_name}" "" "" "${jobs}" >/dev/null 2>&1
             fi
         fi
 
