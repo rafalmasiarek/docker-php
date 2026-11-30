@@ -1,3 +1,565 @@
+## 0.3.7 - 2026-11-30
+
+- fix: phpctl PECL fallback for pecl-less base images ([#490](https://github.com/rafalmasiarek/php-images/issues/490)) (5e8c359) by Rafał Masiarek
+- chore(repo): refresh generated assets (ef341e4) by github-actions[bot]
+- chore(hotfix): refresh indexes (4df77b3) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libxml2-2.13.9-r5 ([#489](https://github.com/rafalmasiarek/php-images/issues/489)) (eac943e) by Rafał Masiarek
+- chore(hotfix): refresh indexes (462bb88) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libxml2-2.13.9-r4 ([#488](https://github.com/rafalmasiarek/php-images/issues/488)) (4eb3d6d) by Rafał Masiarek
+- chore(hotfix): refresh indexes (612e10a) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libexpat-2.11.0-r0 ([#478](https://github.com/rafalmasiarek/php-images/issues/478)) (cea596c) by Rafał Masiarek
+- chore(hotfix): refresh indexes (80d4807) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libxml2-2.13.9-r3 ([#472](https://github.com/rafalmasiarek/php-images/issues/472)) (3bf8e35) by Rafał Masiarek
+- chore(hotfix): refresh indexes (3d1be4a) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libcrypto3-3.5.9-r1-libssl3-3.5.9-r1-openssl-3.5.9-r1 ([#467](https://github.com/rafalmasiarek/php-images/issues/467)) (79d0a0b) by Rafał Masiarek
+- chore(repo): refresh generated assets (5c1b81e) by github-actions[bot]
+- chore(repo): refresh generated assets (732cb15) by github-actions[bot]
+- chore(repo): refresh generated assets (a08c75a) by github-actions[bot]
+- chore(repo): refresh generated assets (b76db3c) by github-actions[bot]
+- chore(repo): refresh generated assets (3fd8de0) by github-actions[bot]
+- chore(repo): refresh generated assets (758136c) by github-actions[bot]
+- chore(repo): refresh generated assets (cffe30e) by github-actions[bot]
+- chore(deps): update php82 docker tag ([#469](https://github.com/rafalmasiarek/php-images/issues/469)) (00a7405) by renovate[bot]
+- chore(deps): update php83 docker tag ([#470](https://github.com/rafalmasiarek/php-images/issues/470)) (fde0825) by renovate[bot]
+- chore(deps): update php84 docker tag ([#473](https://github.com/rafalmasiarek/php-images/issues/473)) (d95e989) by renovate[bot]
+- chore(deps): update php85 docker tag ([#474](https://github.com/rafalmasiarek/php-images/issues/474)) (e84c258) by renovate[bot]
+- chore(repo): refresh generated assets (7be71c8) by github-actions[bot]
+- chore(repo): refresh generated assets (9f37425) by github-actions[bot]
+- chore(repo): refresh generated assets (6be38a6) by github-actions[bot]
+- chore(repo): refresh generated assets (cfed8f5) by github-actions[bot]
+- chore(repo): refresh generated assets (0f27b36) by github-actions[bot]
+- chore(repo): refresh generated assets (d99e348) by github-actions[bot]
+- chore(repo): refresh generated assets (2f3942d) by github-actions[bot]
+- chore(hotfix): refresh indexes (c969fe1) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libecpg-18.7-r0-libpq-18.7-r0 ([#460](https://github.com/rafalmasiarek/php-images/issues/460)) (900c673) by Rafał Masiarek
+- chore(deps): update dependency ruby to v3.4.13 ([#461](https://github.com/rafalmasiarek/php-images/issues/461)) (677c6d5) by renovate[bot]
+- chore(hotfix): refresh indexes (82bdc3f) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-zlib-1.4-r0 ([#409](https://github.com/rafalmasiarek/php-images/issues/409)) (d76b2c7) by Rafał Masiarek
+- chore(repo): refresh generated assets (2f5387d) by github-actions[bot]
+- chore(repo): refresh generated assets (af350b0) by github-actions[bot]
+- chore(repo): refresh generated assets (8f6a446) by github-actions[bot]
+- chore(repo): refresh generated assets (09b7d81) by github-actions[bot]
+- chore(repo): refresh generated assets (6d7b1e3) by github-actions[bot]
+- chore(repo): refresh generated assets (7171f92) by github-actions[bot]
+- chore(repo): refresh generated assets (b4c9932) by github-actions[bot]
+- chore(repo): refresh generated assets (13b618b) by github-actions[bot]
+- chore(repo): refresh generated assets (33eb071) by github-actions[bot]
+- chore(repo): refresh generated assets (83dd8ba) by github-actions[bot]
+- chore(repo): refresh generated assets (f20aa2d) by github-actions[bot]
+- chore(repo): refresh generated assets (ad452ce) by github-actions[bot]
+- chore(repo): refresh generated assets (e24cc16) by github-actions[bot]
+- chore(repo): refresh generated assets (9c52f81) by github-actions[bot]
+- chore(repo): refresh generated assets (5c8be0f) by github-actions[bot]
+- chore(hotfix): refresh indexes (4b9f849) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libexpat-2.10.0-r0 ([#407](https://github.com/rafalmasiarek/php-images/issues/407)) (847c9f0) by Rafał Masiarek
+- chore(repo): refresh generated assets (50760c7) by github-actions[bot]
+- chore(repo): refresh generated assets (1d372ba) by github-actions[bot]
+- chore(repo): refresh generated assets (1e62d92) by github-actions[bot]
+- chore(repo): refresh generated assets (308dcb4) by github-actions[bot]
+- chore(repo): refresh generated assets (0d2e437) by github-actions[bot]
+- chore(repo): refresh generated assets (d7db3ff) by github-actions[bot]
+- chore(repo): refresh generated assets (36ee9ca) by github-actions[bot]
+- chore(repo): refresh generated assets (3664370) by github-actions[bot]
+- chore(repo): refresh generated assets (5717c2f) by github-actions[bot]
+- chore(hotfix): refresh indexes (013f4c7) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-curl-8.23.0-r0-libcurl-8.23.0-r0 ([#403](https://github.com/rafalmasiarek/php-images/issues/403)) (ae17999) by Rafał Masiarek
+- chore(repo): refresh generated assets (3fb3de7) by github-actions[bot]
+- chore(hotfix): refresh indexes (decba82) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-brotli-libs-1.2.1-r0 ([#400](https://github.com/rafalmasiarek/php-images/issues/400)) (8c73f8c) by Rafał Masiarek
+- chore(repo): refresh generated assets (e2dad1d) by github-actions[bot]
+- chore(repo): refresh generated assets (760cc52) by github-actions[bot]
+- chore(repo): refresh generated assets (7453e9c) by github-actions[bot]
+- chore(deps): update dependency ruby to v3.4.12 ([#352](https://github.com/rafalmasiarek/php-images/issues/352)) (7977e40) by renovate[bot]
+- chore(hotfix): refresh indexes (cf70839) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libexpat-2.9.0-r0 ([#370](https://github.com/rafalmasiarek/php-images/issues/370)) (3c65102) by Rafał Masiarek
+- chore(hotfix): refresh indexes (58b2c6a) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libx11-1.8.14-r0 ([#375](https://github.com/rafalmasiarek/php-images/issues/375)) (bec62c4) by Rafał Masiarek
+- fix(hotfix): update remediation for apk-upgrade-libssh2-1.11.1-r4 ([#383](https://github.com/rafalmasiarek/php-images/issues/383)) (b7874ec) by Rafał Masiarek
+- chore(repo): refresh generated assets (208f963) by github-actions[bot]
+- chore(repo): refresh generated assets (0dd0e64) by github-actions[bot]
+- chore(deps): update php85 docker tag ([#398](https://github.com/rafalmasiarek/php-images/issues/398)) (e3e6eef) by renovate[bot]
+- chore(deps): update php84 docker tag ([#397](https://github.com/rafalmasiarek/php-images/issues/397)) (dd6a254) by renovate[bot]
+- chore(deps): update php83 docker tag ([#396](https://github.com/rafalmasiarek/php-images/issues/396)) (1a241b9) by renovate[bot]
+- chore(deps): update php82 docker tag ([#395](https://github.com/rafalmasiarek/php-images/issues/395)) (23ce581) by renovate[bot]
+- fix: track each php minor version independently in renovate ([#394](https://github.com/rafalmasiarek/php-images/issues/394)) (9615bc0) by Rafał Masiarek
+- fix(renovate): track each php minor version as a separate dependency ([#393](https://github.com/rafalmasiarek/php-images/issues/393)) (edb0d12) by Rafał Masiarek
+- chore(repo): refresh generated assets (9c962e8) by github-actions[bot]
+- chore(repo): refresh generated assets (1d69570) by github-actions[bot]
+- chore(repo): refresh generated assets (911a6f2) by github-actions[bot]
+- chore(repo): refresh generated assets (23901d9) by github-actions[bot]
+- chore(repo): refresh generated assets (ae5275e) by github-actions[bot]
+- chore(repo): refresh generated assets (0f953c9) by github-actions[bot]
+- chore(repo): refresh generated assets (b47caa3) by github-actions[bot]
+- chore(repo): refresh generated assets (6eaf7a9) by github-actions[bot]
+- chore(repo): refresh generated assets (0435de6) by github-actions[bot]
+- chore(hotfix): refresh indexes (7217fa3) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-zlib-1.3.2-r1 ([#366](https://github.com/rafalmasiarek/php-images/issues/366)) (79cd14e) by Rafał Masiarek
+- chore(repo): refresh generated assets (897e94c) by github-actions[bot]
+- chore(repo): refresh generated assets (92760d5) by github-actions[bot]
+- chore(hotfix): refresh indexes (0f585cd) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libpng-1.6.59-r0 ([#364](https://github.com/rafalmasiarek/php-images/issues/364)) (000b154) by Rafał Masiarek
+- chore(hotfix): refresh indexes (5b2e6d7) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-pcre2-10.49-r0 ([#362](https://github.com/rafalmasiarek/php-images/issues/362)) (bab2a76) by Rafał Masiarek
+- chore(hotfix): refresh indexes (8b6beed) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-nghttp2-libs-1.70.0-r0 ([#361](https://github.com/rafalmasiarek/php-images/issues/361)) (cfdecb9) by Rafał Masiarek
+- chore(repo): refresh generated assets (bd59b82) by github-actions[bot]
+- chore(repo): refresh generated assets (93ca961) by github-actions[bot]
+- chore(repo): refresh generated assets (ba7fbc2) by github-actions[bot]
+- chore(repo): refresh generated assets (9d0bbdf) by github-actions[bot]
+- chore(repo): refresh generated assets (f921cc7) by github-actions[bot]
+- chore(repo): refresh generated assets (9964437) by github-actions[bot]
+- chore(repo): refresh generated assets (9ca9b17) by github-actions[bot]
+- chore(repo): refresh generated assets (ceb1edf) by github-actions[bot]
+- chore(repo): refresh generated assets (3769c56) by github-actions[bot]
+- chore(repo): refresh generated assets (ebf13d3) by github-actions[bot]
+- chore(repo): refresh generated assets (b21d308) by github-actions[bot]
+- chore(repo): refresh generated assets (97d1eea) by github-actions[bot]
+- chore(repo): refresh generated assets (e75574f) by github-actions[bot]
+- chore(repo): refresh generated assets (85be830) by github-actions[bot]
+- chore(hotfix): refresh indexes (252f6b8) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libpng-1.6.59-r0 ([#358](https://github.com/rafalmasiarek/php-images/issues/358)) (f73a9fd) by Rafał Masiarek
+- chore(repo): refresh generated assets (c8b833e) by github-actions[bot]
+- chore(hotfix): refresh indexes (7362527) by github-actions[bot]
+- fix(hotfix): add remediation for issues [#353](https://github.com/rafalmasiarek/php-images/issues/353), [#355](https://github.com/rafalmasiarek/php-images/issues/355) ([#354](https://github.com/rafalmasiarek/php-images/issues/354)) (52f6782) by Rafał Masiarek
+- chore(repo): refresh generated assets (61adb5e) by github-actions[bot]
+- chore(repo): refresh generated assets (5a5525a) by github-actions[bot]
+- chore(repo): refresh generated assets (aac752c) by github-actions[bot]
+- chore(repo): refresh generated assets (1fb0a97) by github-actions[bot]
+- chore(deps): update php docker tag ([#356](https://github.com/rafalmasiarek/php-images/issues/356)) (35add83) by renovate[bot]
+- chore(repo): refresh generated assets (8d513fe) by github-actions[bot]
+- chore(repo): refresh generated assets (0654bc3) by github-actions[bot]
+- chore(repo): refresh generated assets (8ead15a) by github-actions[bot]
+- chore(repo): refresh generated assets (f8c5e1b) by github-actions[bot]
+- chore(repo): refresh generated assets (a36a552) by github-actions[bot]
+- chore(repo): refresh generated assets (1bfc9dd) by github-actions[bot]
+- chore(repo): refresh generated assets (99d8df2) by github-actions[bot]
+- chore(deps): update actions/checkout action to v7 ([#351](https://github.com/rafalmasiarek/php-images/issues/351)) (7c4e695) by renovate[bot]
+- chore(hotfix): refresh indexes (c28eeea) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-curl-8.22.0-r0-libcurl-8.22.0-r0 ([#347](https://github.com/rafalmasiarek/php-images/issues/347)) (65ed879) by Rafał Masiarek
+- chore(repo): refresh generated assets (7496788) by github-actions[bot]
+- chore(repo): refresh generated assets (4e89d4b) by github-actions[bot]
+- chore(repo): refresh generated assets (3651589) by github-actions[bot]
+- chore(repo): refresh generated assets (63d7f37) by github-actions[bot]
+- chore(repo): refresh generated assets (df04bee) by github-actions[bot]
+- chore(repo): refresh generated assets (a601ba0) by github-actions[bot]
+- chore(repo): refresh generated assets (1dacfeb) by github-actions[bot]
+- chore(repo): refresh generated assets (a0441e9) by github-actions[bot]
+- chore: sync shared config ([#350](https://github.com/rafalmasiarek/php-images/issues/350)) (3eaff79) by Rafał Masiarek
+- chore(deps): update actions/checkout action to v7 ([#349](https://github.com/rafalmasiarek/php-images/issues/349)) (2692b00) by renovate[bot]
+- chore: sync shared config ([#348](https://github.com/rafalmasiarek/php-images/issues/348)) (42d6f5e) by Rafał Masiarek
+- chore(repo): refresh generated assets (c0d2e9c) by github-actions[bot]
+- chore(repo): refresh generated assets (0ce6832) by github-actions[bot]
+- chore(repo): refresh generated assets (ec87473) by github-actions[bot]
+- chore(repo): refresh generated assets (f935c4d) by github-actions[bot]
+- chore(repo): refresh generated assets (6a22e9e) by github-actions[bot]
+- chore(repo): refresh generated assets (adb50c4) by github-actions[bot]
+- chore(repo): refresh generated assets (5ea7b5f) by github-actions[bot]
+- chore(hotfix): refresh indexes (4437d6d) by github-actions[bot]
+- chore(hotfix): refresh indexes (1a16269) by github-actions[bot]
+- chore(repo): refresh generated assets (a7dbb5c) by github-actions[bot]
+- chore(hotfix): refresh indexes (1174908) by github-actions[bot]
+- chore(hotfix): refresh indexes (5aa2fc0) by github-actions[bot]
+- chore(repo): refresh generated assets (40ca13f) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libuuid-2.41.6-r1 (35705e7) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libuuid-2.41.6-r0 (295196b) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libblkid-2.42.3-r1-libmount-2.42.3-r1-libuuid-2.42.3-r1 (b87df1f) by github-actions[bot]
+- chore(repo): refresh generated assets (ec85ab6) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libblkid-2.42.3-r0-libmount-2.42.3-r0-libuuid-2.42.3-r0 (e287296) by github-actions[bot]
+- chore(repo): refresh generated assets (108507c) by github-actions[bot]
+- chore(repo): refresh generated assets (fc6d77a) by github-actions[bot]
+- chore(repo): refresh generated assets (45dde92) by github-actions[bot]
+- chore(repo): refresh generated assets (d87978e) by github-actions[bot]
+- chore(repo): refresh generated assets (d165f2b) by github-actions[bot]
+- chore(deps): update php docker tag (de4c812) by renovate[bot]
+- chore(repo): refresh generated assets (6aa1291) by github-actions[bot]
+- chore(repo): refresh generated assets (7b3ea38) by github-actions[bot]
+- chore(repo): refresh generated assets (2c42666) by github-actions[bot]
+- chore(repo): refresh generated assets (c42e469) by github-actions[bot]
+- chore(hotfix): refresh indexes (2f338b2) by github-actions[bot]
+- chore(repo): refresh generated assets (cd16fd6) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libcrypto3-3.5.8-r0-libssl3-3.5.8-r0-openssl-3.5.8-r0 (2f9368d) by github-actions[bot]
+- chore(repo): refresh generated assets (6175eef) by github-actions[bot]
+- chore(repo): refresh generated assets (71217ad) by github-actions[bot]
+- chore(repo): refresh generated assets (0215bfe) by github-actions[bot]
+- chore(repo): refresh generated assets (61244af) by github-actions[bot]
+- chore(repo): refresh generated assets (c04c00c) by github-actions[bot]
+- chore(repo): refresh generated assets (9e704dc) by github-actions[bot]
+- chore(repo): refresh generated assets (aaa56c2) by github-actions[bot]
+- chore(repo): refresh generated assets (7c7367d) by github-actions[bot]
+- chore(hotfix): refresh indexes (cab19a5) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-sqlite-libs-3.53.4-r0 (0ef11ca) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libecpg-18.5-r0-libpq-18.5-r0 (0d5d320) by github-actions[bot]
+- chore(repo): refresh generated assets (a0d6140) by github-actions[bot]
+- chore(repo): refresh generated assets (d462ebf) by github-actions[bot]
+- chore(repo): refresh generated assets (8ad72b2) by github-actions[bot]
+- chore(repo): refresh generated assets (04cd278) by github-actions[bot]
+- chore(repo): refresh generated assets (a513fc6) by github-actions[bot]
+- chore(repo): refresh generated assets (d427496) by github-actions[bot]
+- chore(repo): refresh generated assets (ad697e9) by github-actions[bot]
+- chore(repo): refresh generated assets (326e3c6) by github-actions[bot]
+- chore(repo): refresh generated assets (c29946d) by github-actions[bot]
+- chore(repo): refresh generated assets (9d527c3) by github-actions[bot]
+- chore(repo): refresh generated assets (4c7f56a) by github-actions[bot]
+- chore(repo): refresh generated assets (761ca2e) by github-actions[bot]
+- chore(repo): refresh generated assets (a65189f) by github-actions[bot]
+- chore(repo): refresh generated assets (8ec669c) by github-actions[bot]
+- chore(hotfix): refresh indexes (38e888f) by github-actions[bot]
+- chore(repo): refresh generated assets (a1200a8) by github-actions[bot]
+- chore(repo): refresh generated assets (4362381) by github-actions[bot]
+- chore(repo): refresh generated assets (827ce3b) by github-actions[bot]
+- chore(repo): refresh generated assets (79daa16) by github-actions[bot]
+- chore(repo): refresh generated assets (c301b79) by github-actions[bot]
+- chore(repo): refresh generated assets (9417bd3) by github-actions[bot]
+- chore(deps): update php docker tag (9c16b1c) by renovate[bot]
+- chore(repo): refresh generated assets (0100ac9) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-imagemagick-7.1.2.27-r0-imagemagick-jpeg-7.1.2.27-r0-imagemagick-libs-7.1.2.27-r0 (79bdf3c) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-imagemagick-7.1.2.25-r0-imagemagick-jpeg-7.1.2.25-r0-imagemagick-libs-7.1.2.25-r0 (ad2f99e) by github-actions[bot]
+- chore(repo): refresh generated assets (41673d1) by github-actions[bot]
+- chore(repo): refresh generated assets (6319a8e) by github-actions[bot]
+- chore(repo): refresh generated assets (818b08e) by github-actions[bot]
+- chore(repo): refresh generated assets (b354e1e) by github-actions[bot]
+- chore(repo): refresh generated assets (7fe6c33) by github-actions[bot]
+- chore(repo): refresh generated assets (b20cebb) by github-actions[bot]
+- chore(repo): refresh generated assets (46962cd) by github-actions[bot]
+- chore(repo): refresh generated assets (485d044) by github-actions[bot]
+- chore(repo): refresh generated assets (c68efc4) by github-actions[bot]
+- chore(repo): refresh generated assets (0a1c351) by github-actions[bot]
+- chore(repo): refresh generated assets (e3435b1) by github-actions[bot]
+- chore(repo): refresh generated assets (7eabd97) by github-actions[bot]
+- chore(repo): refresh generated assets (944f680) by github-actions[bot]
+- chore(hotfix): refresh indexes (f49c03d) by github-actions[bot]
+- chore(repo): refresh generated assets (cd109d7) by github-actions[bot]
+- chore(repo): refresh generated assets (64532c3) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-c-ares-1.34.8-r0 (3fb43c5) by github-actions[bot]
+- chore(repo): refresh generated assets (1b9e077) by github-actions[bot]
+- chore(hotfix): refresh indexes (51fcc4f) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-curl-8.14.1-r3-libcurl-8.14.1-r3 (1288a9d) by github-actions[bot]
+- chore(repo): refresh generated assets (c380968) by github-actions[bot]
+- chore(repo): refresh generated assets (d1bbdf6) by github-actions[bot]
+- chore(repo): refresh generated assets (86f2706) by github-actions[bot]
+- chore(deps): update dependency ruby to v3.4.10 (70d0d59) by renovate[bot]
+- chore(repo): refresh generated assets (d78cbab) by github-actions[bot]
+- chore(repo): refresh generated assets (5b18fad) by github-actions[bot]
+- chore(repo): refresh generated assets (82a5557) by github-actions[bot]
+- chore(hotfix): refresh indexes (901756d) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-c-ares-1.34.8-r0 (e81e269) by github-actions[bot]
+- chore(repo): refresh generated assets (505c785) by github-actions[bot]
+- chore(repo): refresh generated assets (63411e9) by github-actions[bot]
+- chore(repo): refresh generated assets (bd3be78) by github-actions[bot]
+- chore(repo): refresh generated assets (33888ee) by github-actions[bot]
+- chore(deps): update php docker tag (278f68f) by renovate[bot]
+- chore(repo): refresh generated assets (2ccc479) by github-actions[bot]
+- chore(repo): refresh generated assets (ff2bdec) by github-actions[bot]
+- chore(repo): refresh generated assets (5c874b8) by github-actions[bot]
+- chore(repo): refresh generated assets (65af6be) by github-actions[bot]
+- chore(repo): refresh generated assets (f217bfe) by github-actions[bot]
+- chore(repo): refresh generated assets (b95c7fe) by github-actions[bot]
+- chore(hotfix): refresh indexes (a03128b) by github-actions[bot]
+- chore(hotfix): refresh indexes (b84e7cf) by github-actions[bot]
+- chore(hotfix): refresh indexes (dba5bde) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-curl-8.21.0-r0-libcurl-8.21.0-r0 (aa0fe74) by github-actions[bot]
+- chore(repo): refresh generated assets (ef8e562) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libexpat-2.8.2-r0 (e3ed8f7) by github-actions[bot]
+- chore(repo): refresh generated assets (44c0097) by github-actions[bot]
+- chore(repo): refresh generated assets (63230a9) by github-actions[bot]
+- chore(repo): refresh generated assets (d886bf2) by github-actions[bot]
+- chore(repo): refresh generated assets (4dd8ade) by github-actions[bot]
+- chore(repo): refresh generated assets (4b0958f) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libssh2-1.11.1-r3 (d3fdc04) by github-actions[bot]
+- chore(repo): refresh generated assets (cf7b176) by github-actions[bot]
+- chore(repo): refresh generated assets (29fa7e2) by github-actions[bot]
+- chore(repo): refresh generated assets (6afaf7a) by github-actions[bot]
+- chore(hotfix): refresh indexes (ce09b84) by github-actions[bot]
+- chore(deps): update ci tooling (2598b87) by renovate[bot]
+- chore(repo): refresh generated assets (024ef2a) by github-actions[bot]
+- chore(repo): refresh generated assets (4dc7167) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libexpat-2.8.1-r0 (6a04397) by github-actions[bot]
+- chore(repo): refresh generated assets (d296a63) by github-actions[bot]
+- chore(repo): refresh generated assets (841e372) by github-actions[bot]
+- chore(repo): refresh generated assets (a12e31d) by github-actions[bot]
+- chore(repo): refresh generated assets (1acf65a) by github-actions[bot]
+- chore(repo): refresh generated assets (c3c4b95) by github-actions[bot]
+- chore(repo): refresh generated assets (88e7e04) by github-actions[bot]
+- chore(repo): refresh generated assets (2ffef51) by github-actions[bot]
+- chore(repo): refresh generated assets (3450ed1) by github-actions[bot]
+- chore(repo): refresh generated assets (7342079) by github-actions[bot]
+- chore(repo): refresh generated assets (d07e7c3) by github-actions[bot]
+- chore(repo): refresh generated assets (01c9b72) by github-actions[bot]
+- chore(hotfix): refresh indexes (79e4a8d) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libcrypto3-3.5.7-r0-libssl3-3.5.7-r0-openssl-3.5.7-r0 ([#241](https://github.com/rafalmasiarek/php-images/issues/241)) (a8f8b7d) by Rafał Masiarek
+- chore(repo): refresh generated assets (a389f86) by github-actions[bot]
+- chore(repo): refresh generated assets (6a3714b) by github-actions[bot]
+- chore(deps): update php docker tag (4f9b326) by renovate[bot]
+- chore(repo): refresh generated assets (f4343a1) by github-actions[bot]
+- chore(repo): refresh generated assets (4a1265c) by github-actions[bot]
+- chore(deps): update ci tooling to v0.3.1 ([#228](https://github.com/rafalmasiarek/php-images/issues/228)) (415e6d2) by renovate[bot]
+- chore(deps): update php docker tag ([#229](https://github.com/rafalmasiarek/php-images/issues/229)) (6c6965e) by renovate[bot]
+- chore(deps): update ci tooling to v0.3.0 ([#227](https://github.com/rafalmasiarek/php-images/issues/227)) (1db526e) by renovate[bot]
+- chore(repo): refresh generated assets (6b61046) by github-actions[bot]
+- chore(repo): refresh generated assets (9e73371) by github-actions[bot]
+- chore(hotfix): refresh indexes (a1b7702) by github-actions[bot]
+- chore(repo): refresh generated assets (f565e20) by github-actions[bot]
+- chore(hotfix): refresh indexes (4ec7093) by github-actions[bot]
+- chore(repo): refresh generated assets (2a12bda) by github-actions[bot]
+- chore(hotfix): refresh indexes (b9975a3) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libxml2-2.13.9-r1 (1720f02) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libssh2-1.11.1-r2 (c9e1e59) by github-actions[bot]
+- fix(hotfix): update remediation for apk-upgrade-libssh2-1.11.1-r1 (139e429) by github-actions[bot]
+- chore(repo): refresh generated assets (9628c56) by github-actions[bot]
+- chore(hotfix): refresh indexes (0f272f6) by github-actions[bot]
+- Fix error handling in hotfix PR creation script (94a2f46) by Rafał Masiarek
+- Refactor sanitize_pr_body function for clarity (2589b95) by Rafał Masiarek
+- Enhance hotfix PR creation with related issues support (473fcf9) by Rafał Masiarek
+- Remove hotfix branch from workflow triggers (10f3019) by Rafał Masiarek
+- fix(hotfix): update remediation for apk-upgrade-imagemagick-7.1.2.23-r0-imagemagick-jpeg-7.1.2.23-r0-imagemagick-libs-7.1.2.23-r0 (753a867) by github-actions[bot]
+- Update branch pattern for hotfix triggers (84b846b) by Rafał Masiarek
+- Update prepare-hotfix-pr workflow configuration (0996beb) by Rafał Masiarek
+- chore(repo): refresh generated assets (d64dc8a) by github-actions[bot]
+- chore(repo): refresh generated assets (235fbd9) by github-actions[bot]
+- chore(repo): refresh generated assets (51d719d) by github-actions[bot]
+- chore(repo): refresh generated assets (2649867) by github-actions[bot]
+- chore(repo): refresh generated assets (5e415d1) by github-actions[bot]
+- chore(repo): refresh generated assets (382194e) by github-actions[bot]
+- chore(repo): refresh generated assets (0ec2787) by github-actions[bot]
+- chore(repo): refresh generated assets (893b0e9) by github-actions[bot]
+- ci: use ACTIONS_PAT where GITHUB_TOKEN cannot trigger downstream workflows (021b458) by Rafał Masiarek
+- chore(repo): refresh generated assets (8e0aa24) by github-actions[bot]
+- chore(hotfix): refresh indexes (df00a1d) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#189](https://github.com/rafalmasiarek/php-images/issues/189) ([#191](https://github.com/rafalmasiarek/php-images/issues/191)) (b0ba8ba) by github-actions[bot]
+- chore(repo): refresh generated assets (4fbe155) by github-actions[bot]
+- chore(hotfix): refresh indexes (fde8985) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#175](https://github.com/rafalmasiarek/php-images/issues/175) (b6a9a4a) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#179](https://github.com/rafalmasiarek/php-images/issues/179) (213f166) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#184](https://github.com/rafalmasiarek/php-images/issues/184) (eac12fe) by github-actions[bot]
+- chore(repo): refresh generated assets (76a0c94) by github-actions[bot]
+- chore(repo): refresh generated assets (5af3e51) by github-actions[bot]
+- chore(repo): refresh generated assets (4823c71) by github-actions[bot]
+- chore(repo): refresh generated assets (28c2319) by github-actions[bot]
+- chore(repo): refresh generated assets (40dfecb) by github-actions[bot]
+- chore(hotfix): refresh indexes (3909fc6) by github-actions[bot]
+- Add functions to sanitize and build PR body (376b149) by Rafał Masiarek
+- fix(hotfix): update remediation for issue [#163](https://github.com/rafalmasiarek/php-images/issues/163) (e2872ef) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#164](https://github.com/rafalmasiarek/php-images/issues/164) (c5fb3c2) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#167](https://github.com/rafalmasiarek/php-images/issues/167) (c1b9bd1) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#169](https://github.com/rafalmasiarek/php-images/issues/169) (a10799c) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#171](https://github.com/rafalmasiarek/php-images/issues/171) (81d46c8) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#173](https://github.com/rafalmasiarek/php-images/issues/173) (65c8f36) by github-actions[bot]
+- chore(repo): refresh generated assets (18b6b62) by github-actions[bot]
+- chore(repo): refresh generated assets (0834b6f) by github-actions[bot]
+- chore(repo): refresh generated assets (c240785) by github-actions[bot]
+- chore(repo): refresh generated assets (ab3e744) by github-actions[bot]
+- Disable auto-close issue in PR body preparation (9e61885) by Rafał Masiarek
+- chore(hotfix): refresh indexes (77ab55b) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#161](https://github.com/rafalmasiarek/php-images/issues/161) (0e76a9e) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#152](https://github.com/rafalmasiarek/php-images/issues/152) (113db61) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#151](https://github.com/rafalmasiarek/php-images/issues/151) (d645029) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#150](https://github.com/rafalmasiarek/php-images/issues/150) (b797469) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#149](https://github.com/rafalmasiarek/php-images/issues/149) (db29009) by github-actions[bot]
+- fix title to next issue (b3069d9) by Rafał Masiarek
+- fix(hotfix): update remediation for issue [#148](https://github.com/rafalmasiarek/php-images/issues/148) (a9439d7) by github-actions[bot]
+- fix(hotfix): update remediation for issue [#147](https://github.com/rafalmasiarek/php-images/issues/147) (2201989) by github-actions[bot]
+- select branch with active PR (5fdaa9a) by Rafał Masiarek
+- fix create-hotfix-pr-from-issue.py (fa64c6a) by Rafał Masiarek
+- build refreshed issues (bde8bca) by Rafał Masiarek
+- fix multpile issues automation resolve (9c20b53) by Rafał Masiarek
+- Convert refresh-hotfix-indexes workflow to Python script (f130078) by Rafał Masiarek
+- Update hotfix PR workflow for issue remediation (d555232) by Rafał Masiarek
+- Enhance hotfix JSON extraction and processing (0736666) by Rafał Masiarek
+- Update workflow to include specific hotfix file paths (3a68900) by Rafał Masiarek
+- Update build.yml to include specific hotfix index files (e1ba43e) by Rafał Masiarek
+- Simplify git add command for hotfix indexes (e21d0dd) by Rafał Masiarek
+- chore(hotfix): refresh indexes (38286ee) by github-actions[bot]
+- Refactor metadata handling in hotfix index script (8036b7c) by Rafał Masiarek
+- chore(repo): refresh generated assets (584e5da) by github-actions[bot]
+- Regenerate hotfix indexes in workflow (9c63515) by Rafał Masiarek
+- Add workflow to refresh hotfix indexes (7fea46b) by Rafał Masiarek
+- fix(hotfix): refresh remediation for issue [#153](https://github.com/rafalmasiarek/php-images/issues/153) (55eb1fe) by github-actions[bot]
+- Refine hotfix PR workflow to exclude index files (dbc0816) by Rafał Masiarek
+- Add script to refresh hotfix index.yaml files (37fb92b) by Rafał Masiarek
+- Enhance hotfix script generation with metadata (61f6d3c) by Rafał Masiarek
+- chore(repo): refresh generated assets (8d9f1d7) by github-actions[bot]
+- chore(repo): refresh generated assets (1423f04) by github-actions[bot]
+- chore(repo): refresh generated assets (61c0e09) by github-actions[bot]
+- chore(repo): refresh generated assets (1d8436b) by github-actions[bot]
+- chore(repo): refresh generated assets (057beed) by github-actions[bot]
+- chore(repo): refresh generated assets (5f8f42d) by github-actions[bot]
+- chore(repo): refresh generated assets (d0afc59) by github-actions[bot]
+- chore(repo): refresh generated assets (72cfbf6) by github-actions[bot]
+- chore(repo): refresh generated assets (a54c6d4) by github-actions[bot]
+- chore(deps): update php docker tag (c6f43a2) by renovate[bot]
+- chore(repo): refresh generated assets (b7edcde) by github-actions[bot]
+- chore(repo): refresh generated assets (cd86f3e) by github-actions[bot]
+- chore: sync shared config (f185e79) by shared-config-bot
+- chore(repo): refresh generated assets (1df6646) by github-actions[bot]
+- chore(repo): refresh generated assets (2e9bc46) by github-actions[bot]
+- Change concurrency cancel-in-progress to false (12e410c) by Rafał Masiarek
+- fix(hotfix): add remediation for issue [#139](https://github.com/rafalmasiarek/php-images/issues/139) (5a721fe) by github-actions[bot]
+- chore(repo): refresh generated assets (5747981) by github-actions[bot]
+- fix(hotfix): refresh remediation for issue [#141](https://github.com/rafalmasiarek/php-images/issues/141) (3f0ccac) by github-actions[bot]
+- Add hotfix branch support and enhance security report (e74e885) by Rafał Masiarek
+- fix(hotfix): add remediation for issue [#140](https://github.com/rafalmasiarek/php-images/issues/140) (8c77b24) by github-actions[bot]
+- Update hotfix PR workflow to add changes before commit (6c09e4a) by Rafał Masiarek
+- Fix hotfix PR workflow to add changes correctly (de938a2) by Rafał Masiarek
+- Refactor prepare-hotfix-pr workflow syntax (b243ea0) by Rafał Masiarek
+- chore(repo): refresh generated assets (e73a729) by github-actions[bot]
+- chore(repo): refresh generated assets (b3e994e) by github-actions[bot]
+- replace upgrade to add --upgrade (acc020f) by Rafał Masiarek
+- replace upgrade to add in apk (ffc349a) by Rafał Masiarek
+- feat: add CVE resolver (076cf88) by Rafał Masiarek
+- replace version nghttp2-libs to 1.69.0-r0 (c668216) by Rafał Masiarek
+- feat: fix version (5938319) by Rafał Masiarek
+- fix(hotfix): refresh remediation for issue [#131](https://github.com/rafalmasiarek/php-images/issues/131) (3e8556d) by github-actions[bot]
+- fix(hotfix): refresh remediation for issue [#130](https://github.com/rafalmasiarek/php-images/issues/130) (6143b13) by github-actions[bot]
+- fix(hotfix): refresh remediation for issue [#129](https://github.com/rafalmasiarek/php-images/issues/129) (308abb0) by github-actions[bot]
+- feat: remove generator comment (7703395) by Rafał Masiarek
+- fix auto resolved CVE issues (ca8344e) by Rafał Masiarek
+- chore(repo): refresh generated assets (4bb06af) by github-actions[bot]
+- add resolver (5ffc489) by Rafał Masiarek
+- chore(repo): refresh generated assets (cffd8d6) by github-actions[bot]
+- chore(repo): refresh generated assets (659d9cb) by github-actions[bot]
+- chore(repo): refresh generated assets (d55df0b) by github-actions[bot]
+- chore(repo): refresh generated assets (685cd98) by github-actions[bot]
+- chore(repo): refresh generated assets (ae82adb) by github-actions[bot]
+- chore(repo): refresh generated assets (ed0680e) by github-actions[bot]
+- chore(repo): refresh generated assets (3734c7e) by github-actions[bot]
+- chore(repo): refresh generated assets (219f92e) by github-actions[bot]
+- chore(repo): refresh generated assets (e80db24) by github-actions[bot]
+- chore(repo): refresh generated assets (e950690) by github-actions[bot]
+- Add dependencyDashboardLabels to renovate.json (a592a7c) by Rafał Masiarek
+- Update actions/checkout action to v6 (faa40fd) by renovate[bot]
+- Add triage rules for issue management (4b09781) by Rafał Masiarek
+- Update triage bot action version to v1 (4808cd7) by Rafał Masiarek
+- Add triage bot workflow configuration (3a43855) by Rafał Masiarek
+- Add triage rules for issues and pull requests (10e2f7c) by Rafał Masiarek
+- chore(repo): refresh generated assets (c85a7e5) by github-actions[bot]
+- chore(repo): refresh generated assets (ee2a7b5) by github-actions[bot]
+- Rename apk-upgrade-net-snmp to apk-upgrade-net-snmp-libs (52b237b) by Rafał Masiarek
+- Upgrade libblkid, libmount, and libuuid instead of util-linux (c8969db) by Rafał Masiarek
+- Add apk-upgrade-net-snmp-libs.sh script (e5f47d3) by Rafał Masiarek
+- chore(repo): refresh generated assets (a7618ca) by github-actions[bot]
+- feat: close security ticket even if this is not full rebuild (2817701) by Rafał Masiarek
+- chore(repo): refresh generated assets (b27aa26) by github-actions[bot]
+- fix(hotfixes): resolve Alpine 3.23 CVEs (CVE-2025-68615, CVE-2026-22184, CVE-2026-27171, CVE-2026-27456, CVE-2026-33416, CVE-2026-33535, CVE-2026-33536, CVE-2026-33636, CVE-2026-34757, CVE-2026-33899, CVE-2026-33900, CVE-2026-33901, CVE-2026-33902, CVE-2026-33905, CVE-2026-33908, CVE-2026-34238, CVE-2026-40169, CVE-2026-40183, CVE-2026-40310, CVE-2026-40311, CVE-2026-40312) closes [#102](https://github.com/rafalmasiarek/php-images/issues/102) [#103](https://github.com/rafalmasiarek/php-images/issues/103) [#104](https://github.com/rafalmasiarek/php-images/issues/104) [#105](https://github.com/rafalmasiarek/php-images/issues/105) [#106](https://github.com/rafalmasiarek/php-images/issues/106) [#107](https://github.com/rafalmasiarek/php-images/issues/107) [#108](https://github.com/rafalmasiarek/php-images/issues/108) [#109](https://github.com/rafalmasiarek/php-images/issues/109) [#110](https://github.com/rafalmasiarek/php-images/issues/110) [#111](https://github.com/rafalmasiarek/php-images/issues/111) [#112](https://github.com/rafalmasiarek/php-images/issues/112) [#113](https://github.com/rafalmasiarek/php-images/issues/113) (888732e) by Rafał Masiarek
+- chore(repo): refresh generated assets (4fa645e) by github-actions[bot]
+- cleanup (9022859) by Rafał Masiarek
+- resolve CVE-2026-33899 (3cf0a23) by Rafał Masiarek
+- fix(alpine-3.23): resolve CVE-2026-33900 CVE-2026-33901 CVE-2026-33902 CVE-2026-33905 CVE-2026-33908 CVE-2026-34238 CVE-2026-40169 CVE-2026-40183 CVE-2026-40310 CVE-2026-40311 CVE-2026-40312 ([#103](https://github.com/rafalmasiarek/php-images/issues/103) [#104](https://github.com/rafalmasiarek/php-images/issues/104) [#105](https://github.com/rafalmasiarek/php-images/issues/105) [#106](https://github.com/rafalmasiarek/php-images/issues/106) [#107](https://github.com/rafalmasiarek/php-images/issues/107) [#108](https://github.com/rafalmasiarek/php-images/issues/108) [#109](https://github.com/rafalmasiarek/php-images/issues/109) [#110](https://github.com/rafalmasiarek/php-images/issues/110) [#111](https://github.com/rafalmasiarek/php-images/issues/111) [#112](https://github.com/rafalmasiarek/php-images/issues/112) [#113](https://github.com/rafalmasiarek/php-images/issues/113)) (d796466) by Rafał Masiarek
+- feat: add to ci build hotfixes from index (b512538) by Rafał Masiarek
+- feat: add hotfixes indexes to better select (b2a9f59) by Rafał Masiarek
+- Add resolve_hotfixes.py script for hotfix management (061b30a) by Rafał Masiarek
+- chore(repo): refresh generated assets (022b571) by github-actions[bot]
+- chore(repo): refresh generated assets (e5e5899) by github-actions[bot]
+- fix(ci): match alpine patch hotfix directories against alpine minor image variants (57af127) by Rafał Masiarek
+- chore(repo): refresh generated assets (b05bc58) by github-actions[bot]
+- chore(repo): refresh generated assets (45911c5) by github-actions[bot]
+- hotfix(alpine/3.23.3): add util-linux hotfix script for CVE-2026-27456 CVE-2025-68615 CVE-2026-40200 CVE-2026-6042 (4e93893) by Rafał Masiarek
+- hotfix(alpine/3.23.3): add OpenSSL hotfix scripts for CVE-2026-31789, CVE-2026-28389, CVE-2026-28388, CVE-2026-31790, CVE-2026-28390 (bd27093) by Rafał Masiarek
+- chore(repo): refresh generated assets (2b5fd59) by github-actions[bot]
+- chore(repo): refresh generated assets (40c669a) by github-actions[bot]
+- chore(repo): refresh generated assets (68a9652) by github-actions[bot]
+- chore(repo): refresh generated assets (c382097) by github-actions[bot]
+- chore(repo): refresh generated assets (81d2f52) by github-actions[bot]
+- chore(repo): refresh generated assets (082b794) by github-actions[bot]
+- chore(repo): refresh generated assets (51d1478) by github-actions[bot]
+- chore(repo): refresh generated assets (22fd3a0) by github-actions[bot]
+- chore(deps): update ci tooling (818f964) by renovate[bot]
+- chore(repo): refresh generated assets (5aa52e2) by github-actions[bot]
+- chore(repo): refresh generated assets (cefb0c2) by github-actions[bot]
+- chore(repo): refresh generated assets (b093e72) by github-actions[bot]
+- chore(repo): refresh generated assets (db2b3a9) by github-actions[bot]
+- chore(repo): refresh generated assets (15c900a) by github-actions[bot]
+- chore(repo): refresh generated assets (bfc233c) by github-actions[bot]
+- chore(deps): update php docker tag (1f2f598) by renovate[bot]
+- chore(repo): refresh generated assets (81bfe89) by github-actions[bot]
+- chore(repo): refresh generated assets (cdb1e76) by github-actions[bot]
+- chore(repo): refresh generated assets (b5703b5) by github-actions[bot]
+- chore(repo): refresh generated assets (f416248) by github-actions[bot]
+- chore(repo): refresh generated assets (deca3f9) by github-actions[bot]
+- chore(repo): refresh generated assets (1365968) by github-actions[bot]
+- chore(repo): refresh generated assets (89026ca) by github-actions[bot]
+- chore(repo): refresh generated assets (2ee5cde) by github-actions[bot]
+- hotfix(alpine-3.23.3): upgrade libpng and imagemagick packages to fix CVEs. Fixes [#61](https://github.com/rafalmasiarek/php-images/issues/61) [#63](https://github.com/rafalmasiarek/php-images/issues/63) [#64](https://github.com/rafalmasiarek/php-images/issues/64) [#65](https://github.com/rafalmasiarek/php-images/issues/65) [#66](https://github.com/rafalmasiarek/php-images/issues/66) [#67](https://github.com/rafalmasiarek/php-images/issues/67) [#68](https://github.com/rafalmasiarek/php-images/issues/68) [#69](https://github.com/rafalmasiarek/php-images/issues/69) [#70](https://github.com/rafalmasiarek/php-images/issues/70) [#71](https://github.com/rafalmasiarek/php-images/issues/71) [#72](https://github.com/rafalmasiarek/php-images/issues/72) (29e69f3) by Rafał Masiarek
+- Refactor renovate.json configuration (1202c47) by Rafał Masiarek
+- chore(repo): refresh generated assets (05c0d0c) by github-actions[bot]
+- chore(repo): refresh generated assets (246666b) by github-actions[bot]
+- chore(repo): refresh generated assets (0f77b08) by github-actions[bot]
+- chore(repo): refresh generated assets (f1ebcb8) by github-actions[bot]
+- chore(deps): update docker/dockerfile docker tag to v1.23 (fcc00dd) by renovate[bot]
+- chore(repo): refresh generated assets (29e2609) by github-actions[bot]
+- chore(repo): refresh generated assets (1f21526) by github-actions[bot]
+- chore(repo): refresh generated assets (8f46ab8) by github-actions[bot]
+- chore(repo): refresh generated assets (4946ed9) by github-actions[bot]
+- chore(repo): refresh generated assets (4d72df6) by github-actions[bot]
+- chore(repo): refresh generated assets (08bd592) by github-actions[bot]
+- chore(deps): update actions/deploy-pages action to v5 (df4f9d5) by renovate[bot]
+- chore(repo): refresh generated assets (9ef7b1f) by github-actions[bot]
+- chore(repo): refresh generated assets (502fea1) by github-actions[bot]
+- chore(repo): refresh generated assets (b0a66db) by github-actions[bot]
+- chore(repo): refresh generated assets (50fcaf1) by github-actions[bot]
+- chore(repo): refresh generated assets (f6d1347) by github-actions[bot]
+- chore(repo): refresh generated assets (4e19e4b) by github-actions[bot]
+- chore(repo): refresh generated assets (f948bc8) by github-actions[bot]
+- Refactor dockerfile_alpine_versions function (7288353) by Rafał Masiarek
+- refactor(docker): improve layer caching in php images (6417f98) by Rafał Masiarek
+- Add regex patterns to extract Alpine versions (575a818) by Rafał Masiarek
+- chore(repo): refresh generated assets (053facb) by github-actions[bot]
+- feat: catch only changed dockerfiles (b26263a) by Rafał Masiarek
+- chore(repo): refresh generated assets (a75b44c) by github-actions[bot]
+- fix(security): upgrade libexpat due to CVE-2026-32767, CVE-2026-32777, CVE-2026-32778 (fixes [#44](https://github.com/rafalmasiarek/php-images/issues/44), fixes [#45](https://github.com/rafalmasiarek/php-images/issues/45), fixes [#46](https://github.com/rafalmasiarek/php-images/issues/46)) on alpine 3.23.3 (8445879) by Rafał Masiarek
+- Fetch BASE_SHA using BASE_REF in workflow (c53336a) by Rafał Masiarek
+- fix(ci): compute PR diff from merge-base in build matrix (9d86120) by Rafał Masiarek
+- fix(security): upgrade libexpat due to CVE-2026-32767, CVE-2026-32777, CVE-2026-32778 (fixes [#49](https://github.com/rafalmasiarek/php-images/issues/49), fixes [#48](https://github.com/rafalmasiarek/php-images/issues/48), fixes [#47](https://github.com/rafalmasiarek/php-images/issues/47)) on alpine 3.23.3 (db53259) by Rafał Masiarek
+- chore(repo): refresh generated assets (2b5d974) by github-actions[bot]
+- Update build.yml (58fb7d1) by Rafał Masiarek
+- add [no ci] tag on update github-action dependency commit messaging in  renovate.json (e8ca87f) by Rafał Masiarek
+- chore(repo): refresh generated assets (3b50f33) by github-actions[bot]
+- chore(repo): refresh generated assets (f6de40a) by github-actions[bot]
+- Update build.yml (d08a627) by Rafał Masiarek
+- chore(repo): refresh generated assets (295e6db) by github-actions[bot]
+- Update build.yml (db16542) by Rafał Masiarek
+- chore(repo): refresh generated assets (0e8f427) by github-actions[bot]
+- Update build.yml (342cfcf) by Rafał Masiarek
+- Update build.yml (5c4c008) by Rafał Masiarek
+- chore(deps): update ci tooling (5cca389) by renovate[bot]
+- feat: optimaze sanityctl run to once docker run (d4119fc) by Rafał Masiarek
+- chore: rename trivy directory with html-raport.tpl (e61f0fa) by Rafał Masiarek
+- Enhance CI workflow with caching and Trivy updates (68c3b03) by Rafał Masiarek
+- Add caching for Trivy data and update sanityctl installation (2ce93fc) by Rafał Masiarek
+- Update Trivy scanning steps in build workflow (30339a2) by Rafał Masiarek
+- Add HTML report template for Trivy scan results (8504160) by Rafał Masiarek
+- Modify build workflow for script paths and Trivy scans (272ac7c) by Rafał Masiarek
+- Refactor README generation by removing last build info (29b6409) by Rafał Masiarek
+- Update build-and-test-new-php-versions.yml (f6f1b2e) by Rafał Masiarek
+- Update build-and-test-new-php-versions.yml (fec9117) by Rafał Masiarek
+- chore: change heredoc PY in build.yml (e3c0368) by Rafał Masiarek
+- Update build.yml (f9abf9b) by Rafał Masiarek
+- refactoring Dockerfile php 8.5-cli to better cache (da37456) by Rafał Masiarek
+- refactor Dockerfile in php8.5 to better cache (dd67d95) by Rafał Masiarek
+- Update build.yml (0f5d880) by Rafał Masiarek
+- feat: bump test to sanityctl v1.2.0 (927015b) by Rafał Masiarek
+- Update build.yml (a01fd0e) by Rafał Masiarek
+- chore(repo): refresh generated assets (82f52cf) by github-actions[bot]
+- Update build-php-images-sanity.yaml (41fca2f) by Rafał Masiarek
+- chore(repo): refresh generated assets (471ac37) by github-actions[bot]
+- Add sanity checks for PHP Docker images (65ae736) by Rafał Masiarek
+- Enhance build workflow with sanity checks and scripts (f277dfc) by Rafał Masiarek
+- Add sanity checks for new PHP versions in YAML (83ee9cf) by Rafał Masiarek
+- Update GitHub Actions workflow for PHP builds (deaede3) by Rafał Masiarek
+- Refactor Python code in build workflow (002ad22) by Rafał Masiarek
+- chore(deps): update ci tooling (1b016e0) by renovate[bot]
+- Update build.yml (16f9b0a) by Rafał Masiarek
+- Update build.yml (c903adb) by Rafał Masiarek
+- Update build.yml (165a340) by Rafał Masiarek
+- Update build-and-test-new-php-versions.yml (50b35fa) by Rafał Masiarek
+- Update docker-entrypoint.sh (863cc1f) by Rafał Masiarek
+- Update Dockerfile (62309bc) by Rafał Masiarek
+- Update Dockerfile (db20f78) by Rafał Masiarek
+- Update Dockerfile (38ebb94) by Rafał Masiarek
+- Update Dockerfile (072258e) by Rafał Masiarek
+- Update Dockerfile (a630e9b) by Rafał Masiarek
+- Update Dockerfile (462feda) by Rafał Masiarek
+- Update Dockerfile (0b50827) by Rafał Masiarek
+- chore(images): bump phpctl to 0.5.6 (90e7e27) by github-actions[bot]
 ## 0.3.6 - 2026-03-16
 
 - phpctl v0.3.6 (d52c599) by Rafał Masiarek
