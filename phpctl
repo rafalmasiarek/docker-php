@@ -1857,7 +1857,7 @@ Usage:
 Options:
   --type <auto|core|pecl> Detect or force extension source type
   --enable                 Enable extension after successful install
-  --version <ver>          Install a specific PECL version
+  --version <ver>          Install a specific PECL version for every <ext>
   --apk <pkgs...>          Additional build dependencies installed via apk
   --runtime <pkgs...>      Additional runtime packages installed via apk
   --jobs <n>               Build jobs for core extensions
@@ -1866,6 +1866,10 @@ Options:
   --force                  Reinstall even if extension appears installed
   --no-cleanup             Do not remove temporary build dependencies
   --verbose                Show full PECL/build output
+
+An <ext> may also be written as <ext>==<version> to pin that one PECL
+extension's version inline, overriding --version for that extension only.
+This is what lets a pecl.txt list pin one entry without affecting the rest.
 EOF
             ;;
         json|tsv)
@@ -2091,9 +2095,21 @@ ext_install() {
     while IFS= read -r ext; do
         [ -n "${ext}" ] || continue
 
+        case "${ext}" in
+            *==*)
+                raw_ext_token="${ext}"
+                ext_version="${ext#*==}"
+                ext="${ext%%==*}"
+                [ -n "${ext}" ] && [ -n "${ext_version}" ] || die "Invalid ext==version syntax: ${raw_ext_token}"
+                ;;
+            *)
+                ext_version="${pecl_version}"
+                ;;
+        esac
+
         requested_package="${ext}"
-        if [ -n "${pecl_version}" ]; then
-            requested_package="${ext}-${pecl_version}"
+        if [ -n "${ext_version}" ]; then
+            requested_package="${ext}-${ext_version}"
         fi
 
         if [ "${type}" = "auto" ]; then
@@ -2116,7 +2132,7 @@ ext_install() {
             install_type="${type}"
         fi
 
-        if [ "${install_type}" = "core" ] && [ -n "${pecl_version}" ]; then
+        if [ "${install_type}" = "core" ] && [ -n "${ext_version}" ]; then
             die "--version is only supported for PECL extensions"
         fi
 
@@ -2181,9 +2197,9 @@ ext_install() {
             fi
         else
             if [ "${verbose}" = "yes" ]; then
-                ext_install_pecl "${ext}" "${pecl_version}" "${enable_after}" "yes" "${ini_name}" "" "" "${jobs}"
+                ext_install_pecl "${ext}" "${ext_version}" "${enable_after}" "yes" "${ini_name}" "" "" "${jobs}"
             else
-                ext_install_pecl "${ext}" "${pecl_version}" "${enable_after}" "yes" "${ini_name}" "" "" "${jobs}" >/dev/null 2>&1
+                ext_install_pecl "${ext}" "${ext_version}" "${enable_after}" "yes" "${ini_name}" "" "" "${jobs}" >/dev/null 2>&1
             fi
         fi
 
