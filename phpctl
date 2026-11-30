@@ -24,7 +24,7 @@
 set -eu
 
 PROG="${0##*/}"
-VERSION="0.3.6"
+VERSION="0.3.7"
 
 OUTPUT_FORMAT="${PHPCTL_OUTPUT_FORMAT:-text}"
 

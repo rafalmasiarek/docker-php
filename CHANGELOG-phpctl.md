@@ -1,3 +1,6 @@
+## 0.3.7 - 2026-11-30
+
+- fix: phpctl PECL fallback for pecl-less base images ([#490](https://github.com/rafalmasiarek/php-images/issues/490)) (5e8c359) by Rafał Masiarek
 ## 0.3.6 - 2026-03-16
 
 - phpctl v0.3.6 (d52c599) by Rafał Masiarek
