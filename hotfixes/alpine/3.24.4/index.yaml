@@ -83,3 +83,12 @@ hotfixes:
     - CVE-2026-86144
     packages:
     - libxml2<2.13.9-r3
+- id: apk-upgrade-libexpat-2.11.0-r0
+  file: apk-upgrade-libexpat-2.11.0-r0.sh
+  match:
+    cves:
+    - CVE-2026-124317
+    - CVE-2026-128241
+    - CVE-2026-134703
+    packages:
+    - libexpat<2.11.0-r0
