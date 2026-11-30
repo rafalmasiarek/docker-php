@@ -1,0 +1,13 @@
+{
+  "critical": 0,
+  "digest": "sha256:9713086f9f1193800539add75e30272a13ac2086ecedfae50755e7501d7de2b5",
+  "high": 0,
+  "image_date": "ghcr.io/rafalmasiarek/php:8.6-cli-2026-11-30",
+  "image_moving": "ghcr.io/rafalmasiarek/php:8.6-cli",
+  "image_sha": "ghcr.io/rafalmasiarek/php:8.6-cli-sha-4313f4b",
+  "medium": 0,
+  "os": "3.24.4",
+  "php": "8.6",
+  "report_file": "trivy-8.6-cli.html",
+  "variant": "cli"
+}

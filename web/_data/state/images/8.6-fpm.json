@@ -1,0 +1,13 @@
+{
+  "critical": 0,
+  "digest": "sha256:f5ce935b91d3058c2e4516595617d064e05d18c2ebaede427a87432a3a2f37b5",
+  "high": 0,
+  "image_date": "ghcr.io/rafalmasiarek/php:8.6-fpm-2026-11-30",
+  "image_moving": "ghcr.io/rafalmasiarek/php:8.6-fpm",
+  "image_sha": "ghcr.io/rafalmasiarek/php:8.6-fpm-sha-4313f4b",
+  "medium": 0,
+  "os": "3.24.4",
+  "php": "8.6",
+  "report_file": "trivy-8.6-fpm.html",
+  "variant": "fpm"
+}
