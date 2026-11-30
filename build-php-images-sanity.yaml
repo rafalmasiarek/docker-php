@@ -91,10 +91,12 @@ checks:
       expected = []
       if pecl_file.exists():
           for raw in pecl_file.read_text(encoding="utf-8").splitlines():
-              line = raw.strip()
-              if not line or line.startswith("#"):
+              line = raw.split("#", 1)[0].strip()
+              if not line:
                   continue
-              expected.append(line)
+              name = line.split("==", 1)[0].strip()
+              if name:
+                  expected.append(name)
 
       if not expected:
           print("No expected PECL extensions listed in pecl.txt")
