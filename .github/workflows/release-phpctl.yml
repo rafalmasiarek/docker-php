@@ -128,9 +128,9 @@ jobs:
                   TMP_LOG="$(mktemp)"
 
                   if [ -n "${PREV_TAG}" ]; then
-                    git log --no-merges --pretty=format:'- %s (%h) by %an' "${PREV_TAG}..HEAD" > "${TMP_LOG}"
+                    git log --no-merges --pretty=format:'- %s (%h) by %an' "${PREV_TAG}..HEAD" -- "${PHPCTL_FILE}" > "${TMP_LOG}"
                   else
-                    git log --no-merges --pretty=format:'- %s (%h) by %an' > "${TMP_LOG}"
+                    git log --no-merges --pretty=format:'- %s (%h) by %an' -- "${PHPCTL_FILE}" > "${TMP_LOG}"
                   fi
 
                   if [ ! -s "${TMP_LOG}" ]; then
