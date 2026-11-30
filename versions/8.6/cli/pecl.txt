@@ -1,0 +1,9 @@
+# FAT
+redis==6.4.0RC2  # stable 6.3.0 does not build against the PHP 8.6 API yet
+mongodb
+mailparse
+ssh2
+ast
+# apcu, msgpack, xdebug, imagick, memcached, amqp, ds, pcov: no release
+# (not even beta/RC) builds against the PHP 8.6 API yet. Re-add once
+# upstream ships one.
