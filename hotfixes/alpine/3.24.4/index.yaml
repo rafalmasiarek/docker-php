@@ -122,3 +122,24 @@ hotfixes:
     - libcrypto3<3.5.9-r2
     - libssl3<3.5.9-r2
     - openssl<3.5.9-r2
+- id: apk-upgrade-busybox-1.37.0-r32-busybox-binsh-1.37.0-r32-ssl_client-1.37.0-r32
+  file: apk-upgrade-busybox-1.37.0-r32-busybox-binsh-1.37.0-r32-ssl_client-1.37.0-r32.sh
+  match:
+    cves:
+    - CVE-2026-140044
+    packages:
+    - busybox-binsh<1.37.0-r32
+    - busybox<1.37.0-r32
+    - ssl_client<1.37.0-r32
+- id: apk-upgrade-libcrypto3-3.5.10-r0-libssl3-3.5.10-r0-openssl-3.5.10-r0
+  file: apk-upgrade-libcrypto3-3.5.10-r0-libssl3-3.5.10-r0-openssl-3.5.10-r0.sh
+  match:
+    cves:
+    - CVE-2026-107494
+    - CVE-2026-120666
+    - CVE-2026-121482
+    - CVE-2026-84786
+    packages:
+    - libcrypto3<3.5.10-r0
+    - libssl3<3.5.10-r0
+    - openssl<3.5.10-r0
