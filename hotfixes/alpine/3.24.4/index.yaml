@@ -113,3 +113,12 @@ hotfixes:
     - CVE-2026-1757
     packages:
     - libxml2<2.13.9-r5
+- id: apk-upgrade-libcrypto3-3.5.9-r2-libssl3-3.5.9-r2-openssl-3.5.9-r2
+  file: apk-upgrade-libcrypto3-3.5.9-r2-libssl3-3.5.9-r2-openssl-3.5.9-r2.sh
+  match:
+    cves:
+    - CVE-2026-124709
+    packages:
+    - libcrypto3<3.5.9-r2
+    - libssl3<3.5.9-r2
+    - openssl<3.5.9-r2
