@@ -1,12 +1,12 @@
 {
   "critical": 0,
-  "digest": "sha256:5106a8bf8491128dc7491a8585183e717b9c8e404f04faeac3a6a9d5e5929009",
-  "high": 3,
+  "digest": "sha256:7cba62a9c1fda8ae77dcdc4c16b8416e40cbfca6681472edb25ab1f3dfb8afc9",
+  "high": 0,
   "image_date": "ghcr.io/rafalmasiarek/php:8.4-fpm-2026-12-15",
   "image_moving": "ghcr.io/rafalmasiarek/php:8.4-fpm",
-  "image_sha": "ghcr.io/rafalmasiarek/php:8.4-fpm-sha-5784995",
-  "medium": 6,
-  "os": "3.24.4",
+  "image_sha": "ghcr.io/rafalmasiarek/php:8.4-fpm-sha-272d0f1",
+  "medium": 12,
+  "os": "3.25.0",
   "php": "8.4",
   "report_file": "trivy-8.4-fpm.html",
   "variant": "fpm"
