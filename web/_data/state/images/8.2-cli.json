@@ -1,12 +1,12 @@
 {
   "critical": 0,
-  "digest": "sha256:6c9ddae41ae8a1a9430abd6b1871a62791c5d754ba9e5aa0f5a28c37feabb057",
+  "digest": "sha256:2ea7b94e9325701ac561cfb37fa10522cbc41212c091eb0347fa56a03794e379",
   "high": 0,
-  "image_date": "ghcr.io/rafalmasiarek/php:8.2-cli-2026-12-15",
+  "image_date": "ghcr.io/rafalmasiarek/php:8.2-cli-2026-12-16",
   "image_moving": "ghcr.io/rafalmasiarek/php:8.2-cli",
-  "image_sha": "ghcr.io/rafalmasiarek/php:8.2-cli-sha-272d0f1",
-  "medium": 12,
-  "os": "3.25.0",
+  "image_sha": "ghcr.io/rafalmasiarek/php:8.2-cli-sha-f57696e",
+  "medium": 0,
+  "os": "3.25.1",
   "php": "8.2",
   "report_file": "trivy-8.2-cli.html",
   "variant": "cli"
