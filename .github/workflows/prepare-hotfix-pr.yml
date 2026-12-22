@@ -450,6 +450,17 @@ jobs:
             [ -z "${commented_pr_url}" ] && continue
 
             body="Generated or updated hotfix remediation in PR #${commented_pr_number}: ${commented_pr_url}"
+
+            existing_comments="$(gh issue view "${commented_issue}" \
+              --repo "${{ github.repository }}" \
+              --json comments \
+              --jq '.comments[].body')"
+
+            if grep -qxF "${body}" <<< "${existing_comments}"; then
+              echo "Issue #${commented_issue} already links PR #${commented_pr_number}. Skipping comment."
+              continue
+            fi
+
             gh issue comment "${commented_issue}" \
               --repo "${{ github.repository }}" \
               --body "${body}"
