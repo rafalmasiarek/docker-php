@@ -1,0 +1,17 @@
+hotfixes:
+- id: apk-upgrade-busybox-1.38.0-r13-busybox-binsh-1.38.0-r13-ssl_client-1.38.0-r13
+  file: apk-upgrade-busybox-1.38.0-r13-busybox-binsh-1.38.0-r13-ssl_client-1.38.0-r13.sh
+  match:
+    cves:
+    - CVE-2026-38755
+    packages:
+    - busybox-binsh<1.38.0-r13
+    - busybox<1.38.0-r13
+    - ssl_client<1.38.0-r13
+- id: apk-upgrade-sqlite-libs-3.54.1-r1
+  file: apk-upgrade-sqlite-libs-3.54.1-r1.sh
+  match:
+    cves:
+    - CVE-2026-119586
+    packages:
+    - sqlite-libs<3.54.1-r1
