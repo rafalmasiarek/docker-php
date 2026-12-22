@@ -23,6 +23,10 @@ HOTFIX_MARKER_PATTERNS = [
 
 CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,}$")
 SAFE_ID_RE = re.compile(r"[^a-z0-9._-]+")
+APK_RELEASE_RE = re.compile(r"^(?P<base>.+?)(?:-r(?P<release>\d+))?$")
+APK_TOKEN_RE = re.compile(r"\d+|[a-z]+")
+APK_PRE_RELEASE_SUFFIXES = {"alpha": 0, "beta": 1, "pre": 2, "rc": 3}
+APK_POST_RELEASE_SUFFIXES = {"cvs": 0, "svn": 1, "git": 2, "hg": 3, "p": 4}
 
 
 def run_json(args: list[str]) -> Any:
@@ -317,19 +321,72 @@ def build_package_match_rules(packages: list[dict[str, str]]) -> list[str]:
     return sorted(set(rules))
 
 
-def package_constraint_for_slug(package: dict[str, str]) -> str:
-    name = package["name"].strip()
-    fixed_version = package.get("fixed_version", "").strip()
-
-    if fixed_version:
-        return f"{name}-{fixed_version}"
-
-    return name
-
-
 def hotfix_slug_from_packages(packages: list[dict[str, str]]) -> str:
-    parts = [package_constraint_for_slug(package) for package in packages]
-    return slug("-".join(sorted(parts)))
+    names = {package["name"].strip() for package in packages}
+    return slug("-".join(sorted(names)))
+
+
+def apk_version_key(version: str) -> list[tuple[int, int]]:
+    match = APK_RELEASE_RE.match(version.strip().lower())
+    base = match.group("base") if match else version.strip().lower()
+    release = int(match.group("release") or 0) if match else 0
+
+    key: list[tuple[int, int]] = []
+
+    for token in APK_TOKEN_RE.findall(base):
+        if token.isdigit():
+            key.append((3, int(token)))
+        elif token in APK_PRE_RELEASE_SUFFIXES:
+            key.append((0, APK_PRE_RELEASE_SUFFIXES[token]))
+        elif token in APK_POST_RELEASE_SUFFIXES:
+            key.append((2, APK_POST_RELEASE_SUFFIXES[token]))
+        else:
+            key.append((3, ord(token[0])))
+
+    key.append((1, 0))
+    key.append((3, release))
+
+    return key
+
+
+def merge_package_floors(packages: list[dict[str, str]]) -> list[dict[str, str]]:
+    floors: dict[str, str] = {}
+
+    for package in packages:
+        name = package["name"].strip()
+        fixed_version = package["fixed_version"].strip()
+
+        if not name or not fixed_version:
+            continue
+
+        current = floors.get(name)
+        if current is None or apk_version_key(fixed_version) > apk_version_key(current):
+            floors[name] = fixed_version
+
+    return [
+        {"name": name, "fixed_version": fixed_version}
+        for name, fixed_version in sorted(floors.items())
+    ]
+
+
+def read_existing_hotfix_packages(path: Path) -> list[dict[str, str]]:
+    if not path.exists():
+        return []
+
+    packages: list[dict[str, str]] = []
+
+    for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        if not line.startswith("# hotfix-packages:"):
+            continue
+
+        for rule in line.split(":", 1)[1].split(","):
+            name, separator, fixed_version = rule.strip().partition("<")
+            if separator and name.strip() and fixed_version.strip():
+                packages.append(
+                    {"name": name.strip(), "fixed_version": fixed_version.strip()}
+                )
+
+    return packages
 
 
 def hotfix_identity(data: dict[str, Any]) -> dict[str, Any]:
@@ -378,6 +435,8 @@ def write_hotfix_script(
     hotfix_id: str,
     cves: list[str],
 ) -> None:
+    packages = merge_package_floors([*read_existing_hotfix_packages(path), *packages])
+
     upgrade_args = build_upgrade_args(packages)
     if not upgrade_args:
         raise SystemExit("No apk upgrade arguments were generated.")
