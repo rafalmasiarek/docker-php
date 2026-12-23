@@ -40,6 +40,30 @@
       "groupName": "base images"
     },
     {
+      "description": "PHP images: automerge PHP patches and Alpine bumps once the sanity build passes",
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "php"
+      ],
+      "matchFileNames": [
+        "versions/**/Dockerfile"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false,
+      "addLabels": [
+        "todoist-exclude"
+      ]
+    },
+    {
       "description": "Group CI tooling updates",
       "matchManagers": [
         "github-actions"

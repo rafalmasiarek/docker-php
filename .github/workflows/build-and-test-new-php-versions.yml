@@ -727,3 +727,37 @@ jobs:
           fi
 
           echo "CI succeeded."
+
+  auto-merge-hotfix:
+    name: auto-merge hotfix PR
+    needs: [ build, ci ]
+    if: >
+      github.event_name == 'pull_request' &&
+      startsWith(github.head_ref, 'hotfix/') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge hotfix pull request
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.ACTIONS_PAT }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          outside_files="$(gh pr view "${PR_NUMBER}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --json files \
+            --jq '[.files[].path | select(startswith("hotfixes/") | not)] | length')"
+
+          if [ "${outside_files}" != "0" ]; then
+            echo "PR #${PR_NUMBER} changes files outside hotfixes/. Leaving it for manual review."
+            exit 0
+          fi
+
+          gh pr merge "${PR_NUMBER}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --merge \
+            --match-head-commit "${HEAD_SHA}"

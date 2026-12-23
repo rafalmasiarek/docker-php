@@ -421,7 +421,8 @@ jobs:
                   --base "${DEFAULT_BRANCH}" \
                   --head "${branch}" \
                   --title "fix(hotfix): add remediation for issues ${issue_list}" \
-                  --body-file "${updated_body_file}"
+                  --body-file "${updated_body_file}" \
+                  --label todoist-exclude
               )"
               pr_number="$(gh pr view "${branch}" --repo "${{ github.repository }}" --json number --jq '.number')"
             fi
