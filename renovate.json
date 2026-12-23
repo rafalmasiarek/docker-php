@@ -58,7 +58,10 @@
       ],
       "automerge": true,
       "automergeType": "pr",
-      "platformAutomerge": false
+      "platformAutomerge": false,
+      "addLabels": [
+        "todoist-exclude"
+      ]
     },
     {
       "description": "Group CI tooling updates",
