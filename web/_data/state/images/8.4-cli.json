@@ -1,10 +1,10 @@
 {
   "critical": 0,
-  "digest": "sha256:fb9c48c87425186ff343b6db837f63b09848b842d43ecbe86a020bad3e25066b",
+  "digest": "sha256:28e942739643844a5fffa6db8716ca66c0e81b82b76798b705514af7f2a7b01d",
   "high": 0,
-  "image_date": "ghcr.io/rafalmasiarek/php:8.4-cli-2026-12-25",
+  "image_date": "ghcr.io/rafalmasiarek/php:8.4-cli-2026-12-26",
   "image_moving": "ghcr.io/rafalmasiarek/php:8.4-cli",
-  "image_sha": "ghcr.io/rafalmasiarek/php:8.4-cli-sha-267c231",
+  "image_sha": "ghcr.io/rafalmasiarek/php:8.4-cli-sha-0deb400",
   "medium": 0,
   "os": "3.25.1",
   "php": "8.4",
