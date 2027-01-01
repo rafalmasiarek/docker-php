@@ -192,8 +192,8 @@
   "8.2": {
     "eoas": "2024-12-31",
     "eol": "2026-12-31",
-    "is_eol": false,
-    "is_maintained": true,
+    "is_eol": true,
+    "is_maintained": false,
     "latest_date": "2026-12-17",
     "php": "8.2",
     "release_date": "2022-12-08",
