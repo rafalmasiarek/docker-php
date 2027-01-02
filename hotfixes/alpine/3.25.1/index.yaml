@@ -15,3 +15,11 @@ hotfixes:
     - CVE-2026-119586
     packages:
     - sqlite-libs<3.54.1-r1
+- id: apk-upgrade-sqlite-libs
+  file: apk-upgrade-sqlite-libs.sh
+  match:
+    cves:
+    - CVE-2026-154739
+    - CVE-2026-154740
+    packages:
+    - sqlite-libs<3.54.1-r2
