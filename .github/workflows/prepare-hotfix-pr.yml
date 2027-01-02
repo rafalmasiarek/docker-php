@@ -34,10 +34,16 @@ jobs:
         github.event.workflow_run.head_branch == 'main'
       )
     steps:
+      - name: Load secrets from 1Password
+        uses: rafalmasiarek/load-secrets-action@latest
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          SECRETS_MAP: ${{ vars.SECRETS_MAP }}
+
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          token: ${{ secrets.ACTIONS_PAT }}
+          token: ${{ env.ACTIONS_PAT }}
 
       - name: Install Python dependencies
         shell: bash
@@ -48,7 +54,7 @@ jobs:
       - name: Create or update pull request
         id: hotfix_pr
         env:
-          GH_TOKEN: ${{ secrets.ACTIONS_PAT }}
+          GH_TOKEN: ${{ env.ACTIONS_PAT }}
           ISSUE_NUMBER: ${{ github.event.inputs.issue_number || '' }}
         shell: bash
         run: |

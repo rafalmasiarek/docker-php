@@ -132,9 +132,15 @@ jobs:
         runs-on: ubuntu-latest
 
         steps:
+            - name: Load secrets from 1Password
+              uses: rafalmasiarek/load-secrets-action@latest
+              env:
+                OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+                SECRETS_MAP: ${{ vars.SECRETS_MAP }}
+
             - uses: actions/checkout@v7
               with:
-                  token: ${{ secrets.ACTIONS_PAT }}
+                  token: ${{ env.ACTIONS_PAT }}
 
             - name: Update Dockerfiles
               shell: bash
@@ -198,7 +204,7 @@ jobs:
 
             - name: Create PR
               env:
-                  GH_TOKEN: ${{ secrets.ACTIONS_PAT }}
+                  GH_TOKEN: ${{ env.ACTIONS_PAT }}
               run: |
                   gh pr create \
                     --base main \

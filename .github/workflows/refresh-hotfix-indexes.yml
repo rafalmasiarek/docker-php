@@ -22,10 +22,16 @@ jobs:
         runs-on: ubuntu-latest
 
         steps:
+            - name: Load secrets from 1Password
+              uses: rafalmasiarek/load-secrets-action@latest
+              env:
+                OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+                SECRETS_MAP: ${{ vars.SECRETS_MAP }}
+
             - uses: actions/checkout@v7
               with:
                   fetch-depth: 0
-                  token: ${{ secrets.ACTIONS_PAT }}
+                  token: ${{ env.ACTIONS_PAT }}
 
             - name: Install Python dependencies
               shell: bash
